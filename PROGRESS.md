@@ -67,3 +67,11 @@
 
 - 用户确认鸿蒙版已经发布后，通过包名直达华为官方产品页核验：https://appgallery.huawei.com/app/detail?id=com.ufolong.synco 。可见页面明确显示Synco切分光影节拍器、开发者郭瑞、当前1.3、HarmonyOS5及以上，手机/平板支持。搜索引擎未收录不能据此判断未上架。
 - 已在首页、Synco下载区和安装指南补齐官方链接、版本与系统条件；只有电子纸的iOS/安卓/鸿蒙继续保留空位。站内链接检查更新为136处通过，华为页面GET200并已浏览器核验；华为不支持HEAD（返回405），不应误判死链。
+
+### 白底主题与新版发布
+
+- 用户明确不要淡绿色首页；共享主题改为白底、深色文字与蓝色操作，安装包区域用浅灰区分。目录和内页同步，平台、版本与文档层次保留；白底目录已在Chrome实看。遵照用户后续要求，不再移动、缩放或调整其浏览器窗口，后续核验使用隐藏的内置浏览器及只读HTTP检查。
+- 发布到原software-downloads服务，部署software-downloads-004，2026-11-30 11:59:06（Asia/Shanghai）提交，控制台已显示成功；原签名APK和原隐私文件仍保留，未修改其他应用部署。
+- 当前公开源码以本仓库site/为统一入口；已将首页映射回原网站software-index.html、Synco下载页映射到synco/android.html，同时同步新的公共CSS、guide/copyright和电子纸页面。另一个Synco支持站使用的synco/index.html保持不变，其他工作区修改没有被提交。
+- 部署后的后台核验：首页、电子纸介绍、两款软件指南/版权页、新CSS和原安装包等15项资源与部署包一致。Synco目录地址/synco/仍命中旧CDN缓存，但/synco/index.html已是新内容，待缓存更新后完成全部入口验收；不能把此缓存等待写作未部署或伪称该入口已更新。
+- 下一步：完成/synco/旧缓存失效后的实际页面跳转验证，追加最终公网核验结果。本地包.staging/software-catalog-v2.zip，核验记录.staging/catalog-v2-live-verification.json。
