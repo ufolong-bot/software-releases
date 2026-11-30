@@ -101,3 +101,11 @@
 - 电子纸desktop-screen.webp从当前Windows代码（本机epaper-windows-clipboard）用Qt offscreen、临时隔离数据与monitor=False渲染，未探测/连接设备，仅含自带演示PDF。显式加载系统中文字体并查看图片确认字符正常；没有使用旧版已移除按钮的历史截图或个人文档。Synco手机图沿用原公开截图，均记录在site/DESIGN.md。
 - 验证：后台查看1440x900两款首屏与390px手机版；1024/768/390两款页面均无横向溢出且全部图片加载成功。21项静态资源打包，10个HTML/141处内部引用通过。待部署包.staging/software-product-official-v1.zip，预览目录.staging/public-product-preview；没有调整用户浏览器窗口。
 - 下一步：后台发布到原软件站服务，刷新下载站域名缓存，逐字节核对公网内容与介绍→下载跳转；同步网站源目录、公开Git交接，停止本机预览服务。
+
+## 2026-11-30 官网式软件介绍页已上线
+
+- 功能提交9de2bf4，后续将图片阴影改为中性黑色，机械设计检查无发现；正式服务software-downloads-006，2026-11-30 12:21:29（Asia/Shanghai）提交并成功。缓存任务3y19xwdd59t3仅刷新software.piano.com.cn，12:22:47成功，没有修改域名、路由、安全或缓存规则。
+- 用户当前认可方向：介绍页大气正式、真实界面为主；目录及下载/安装/版权页保持简洁。两款介绍分别为https://software.piano.com.cn/synco/和https://software.piano.com.cn/epaper-assistant/；独立下载页及平台/版本范围不变。
+- 公网21项页面/资源与发布包逐字节一致，原签名APK和隐私文件保持原样；实际后台验证Synco大标题与手机图、电子纸居中标题与桌面图已生效，等待页面完整加载后两款“下载软件”按钮均能进入对应download.html，电子纸仍为5个平台/4个真实安装包。新增图片只用公开或隔离演示素材。
+- 本次只更新软件介绍样式、公开说明及产品图，不新增客户端功能或实机验收结论。原网站源目录已同步5项介绍相关文件；图源、页面分工见site/DESIGN.md，支持站原文件和其他工作区未提交改动保留。
+- 本地发布包.staging/software-product-official-v1.zip，公网核验.staging/official-product-live-verification.json。后续维护从本仓库site/生成并覆盖最新整站包，保留两个产品各4页和原下载资源。操作继续使用后台内置浏览器，不调整用户Chrome。
