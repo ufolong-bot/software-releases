@@ -74,7 +74,7 @@ def release(slug, key, title, version, requirement, packages, links='', note='')
     return f'''<article class="platform" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h2 id="{key}-title">{title}</h2><p class="version">{version}</p></div><p class="requirements">{requirement}</p><ul class="packages">{packages}</ul><p class="release-links"><a href="guide.html#{key}">下载安装方法</a>{links}</p>{('<p class="small">'+note+'</p>') if note else ''}</article>'''
 
 def pending(key, label):
-    return f'<article class="platform unavailable" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h2 id="{key}-title">{label}</h2><p class="status">暂未提供</p></div><p class="secondary">版本与下载链接待补充。</p></article>'
+    return f'<article class="platform unavailable" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h2 id="{key}-title">{label}</h2><p class="status">暂未提供</p></div></article>'
 
 def epaper_releases():
     win = package('单文件 EXE', '下载后直接运行，无需安装。约 54.4 MB。', '下载 Windows EXE', WIN+'EPaperAssistant-Windows-x64-v0.9.0-rc3.exe')
@@ -92,7 +92,7 @@ def synco_releases():
 def product_page(slug):
     p = PRODUCTS[slug]
     features = ''.join(f'<div><dt>{title}</dt><dd>{text}</dd></div>' for title,text in p['features'])
-    extra = '<p class="small">适配 Sony DPT-RP1、DPT-CP1 与富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接和文件操作实测记录；其他型号不能据识别支持视为实机通过。</p>' if slug=='epaper-assistant' else ''
+    extra = '<p class="small">适配 Sony DPT-RP1 / CP1 与富士通 QUADERNO A4/A5。<a href="guide.html#compatibility">查看兼容性与使用范围</a>。</p>' if slug=='epaper-assistant' else ''
     story = '<section class="section reading"><h2>为什么做这个软件</h2><p>日常使用中，觉得 Sony 官方 Digital Paper App 不够好用，整理大量 PDF 乐谱和文档时不够顺手。因此，希望做一个更贴近电脑文件管理习惯的工具，让传文件、分文件夹和移动资料这些操作更直接。</p></section>' if slug=='epaper-assistant' else ''
     heading = 'Synco <span class="product-subtitle">切分光影节拍器</span>' if slug=='synco' else p['name']
     content = f'''<section class="intro"><img class="app-icon" src="{p['icon']}" width="64" height="64" alt=""><h1>{heading}</h1><p class="lead">{p['lead']}</p><p class="description">{p['description']}</p><div class="actions"><a class="button" href="download.html">下载软件</a><a href="guide.html">使用与安装</a></div></section>
@@ -103,7 +103,7 @@ def product_page(slug):
 def download_page(slug):
     p=PRODUCTS[slug]
     tabs='<nav class="platform-jump" aria-label="选择平台">'+''.join(f'<a href="#{key}">{label}</a>' for key,label,_ in p['platforms'])+'</nav>'
-    content=f'<section class="page-title" id="downloads"><h1>版本下载</h1><p class="lead">{p["name"]}</p><p class="secondary">选择你的设备平台，再下载对应版本。安装步骤可在各平台条目中查看。</p>{tabs}</section>'
+    content=f'<section class="page-title" id="downloads"><h1>版本下载</h1><p class="lead">{p["name"]}</p><p class="secondary">选择设备平台，下载对应版本。</p>{tabs}</section>'
     content+=epaper_releases() if slug=='epaper-assistant' else synco_releases()
     write(f'{slug}/download.html',shell(p['name']+'版本下载',p['name']+'的各平台版本、系统要求与安装包下载。',content,slug,'downloads'))
 
@@ -114,7 +114,7 @@ def guide_page(slug):
 <section class="section reading" id="mac"><h2>Mac 下载安装</h2><ol><li>先确认使用 Apple Silicon 芯片，且系统为 macOS 26 或以上，再从<a href="./#mac">Mac 下载区</a>下载。</li><li>DMG：打开安装包，把“电子纸助手”拖入 Applications。ZIP：解压后把应用移入 Applications。</li><li>从 Applications 启动。当前是临时签名、未公证的预览版；若系统阻止启动，请保留提示并反馈，不要关闭系统安全功能。</li></ol><p>升级时替换应用即可，本机配对资料会保留。</p></section>
 <section class="section reading" id="connect"><h2>第一次连接电子纸</h2><ol><li>使用支持数据传输的 USB 线连接设备，保持设备唤醒。</li><li>软件侧栏只显示实际接入的设备；首次连接时输入电子纸屏幕上的验证码。</li><li>连接成功后浏览目录，上传或下载 PDF。不需要安装 Python，也无需在电子纸上安装辅助 APK。</li></ol></section>
 <section class="section reading"><h2>整理 PDF 文件</h2><dl class="features"><div><dt>上传与下载</dt><dd>上传 PDF 到当前目录，或将设备文件下载到电脑；上传和下载不会自动覆盖同名文件。</dd></div><div><dt>剪切、复制、粘贴</dt><dd>文件右键菜单可操作；Windows 使用 Ctrl+X/C/V，Mac 使用 Command+X/C/V。剪切后文件名变灰，Esc 取消剪切。</dd></div><div><dt>移动与覆盖</dt><dd>点击“移动”后逐层选择目标文件夹。移动或粘贴遇到同名文件先确认是否覆盖，默认取消；出现异常时刷新源和目标目录核对，不重复点击。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 自动预览，双击在电脑上打开副本；电脑上的编辑不会自动回传。</dd></div></dl></section>
-<section class="section reading"><h2>使用范围与检查</h2><p>剪贴板只用于当前设备内的 PDF；文件夹递归移动/复制、跨设备剪贴板、拖出到文件管理器和自动同步尚未开放。新增覆盖流程仍待各型号实机验收。</p><p>覆盖异常时，核对可能保留的“覆盖备份”文件。避免其他客户端同时改动相同文件。</p><p>SHA-256 清单在各平台下载区。Windows 用 PowerShell 的 Get-FileHash，Mac 用 shasum -a 256 核对下载文件。</p></section>
+<section class="section reading" id="compatibility"><h2>兼容性与使用范围</h2><p>适配 Sony DPT-RP1、DPT-CP1 和富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接与文件操作实测记录；其他型号主要完成识别和协议适配，不代表已逐款实测。</p><p>剪贴板只用于当前设备内的 PDF；文件夹递归移动/复制、跨设备剪贴板、拖出到文件管理器和自动同步尚未开放。新增覆盖流程仍待各型号实机验收。</p><p>覆盖异常时，核对可能保留的“覆盖备份”文件。避免其他客户端同时改动相同文件。</p><p>SHA-256 清单在各平台下载区。Windows 用 PowerShell 的 Get-FileHash，Mac 用 shasum -a 256 核对下载文件。</p></section>
 <section class="section reading"><h2>iOS、安卓、鸿蒙</h2><p>这三个平台暂未提供公开下载；安装与使用说明会随正式提供的版本补充。</p></section>'''
     else:
         sections = '''<section class="section reading" id="ios"><h2>iPhone / iPad 下载安装</h2><ol><li>在<a href="./#ios">iOS 下载区</a>打开官方 App Store 页面。</li><li>核对应用名“Synco · 切分光影节拍器”和开发者“瑞 郭”，点击“获取”。</li><li>安装后从主屏幕打开。需要 iOS / iPadOS 17.0 或以上；版本和地区可用性以商店页面显示为准。</li></ol></section>
