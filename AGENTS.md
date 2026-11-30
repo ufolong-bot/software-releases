@@ -9,3 +9,4 @@
 - 本次用户授权公开电子纸助手Windows与Mac安装包；其他产品等用户指定后再发布。
 - 用户已授权维护software.piano.com.cn统一下载站：电子纸保留Windows/Mac/iOS/安卓/鸿蒙，Synco保留iOS/安卓/鸿蒙；已有Synco官方商店链接和原签名APK可在网站列出，不因此公开其他私有源码或开发构建。
 - 网站目录以site/为入口：首页选软件，各软件index.html做介绍、download.html列平台版本、guide.html写使用安装、copyright.html列版权。保持白底简洁，不将未发布平台做成假下载按钮。用户明确要求不要移动、缩放其浏览器窗口，网站操作及核验优先使用隐藏的内置浏览器。
+- 这个网站的“主站/首页”指https://software.piano.com.cn/的软件下载目录，内页“返回主站”统一指回该目录，不跳到piano.com.cn；首页自身不显示重复返回入口。

@@ -39,6 +39,7 @@ def shell(title, description, body, slug=None, active='intro'):
     crumb = ''
     intro = bool(slug and active=='intro')
     product_style = '<link rel="stylesheet" href="../assets/product-v1.css">' if intro else ''
+    home_nav = f'<nav aria-label="网站导航"><a href="{prefix}">返回主站</a></nav>' if slug else ''
     if slug:
         items = [('intro', './', '软件介绍'), ('downloads', 'download.html', '版本下载'), ('guide', 'guide.html', '使用与安装'), ('copyright', 'copyright.html', '版权说明')]
         nav = '<nav class="product-nav" aria-label="软件页面">' + ''.join(f'<a href="{url}"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,url,label in items) + '</nav>'
@@ -51,7 +52,7 @@ def shell(title, description, body, slug=None, active='intro'):
 <meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)} · piano.com.cn</title>
 <link rel="stylesheet" href="{prefix}assets/catalog-v3.css">{product_style}</head><body{' class="product-introduction"' if intro else ''}>
 <a class="skip" href="#main">跳到正文</a>
-<header class="wrap"><a class="brand" href="{prefix}">piano.com.cn <span>软件下载</span></a><nav aria-label="网站导航"><a href="{prefix}"{' aria-current="page"' if not slug else ''}>软件目录</a><a href="https://piano.com.cn/">返回主站</a></nav></header>
+<header class="wrap"><a class="brand" href="{prefix}">piano.com.cn <span>软件下载</span></a>{home_nav}</header>
 <main class="wrap" id="main">
 {crumb}
 {nav}{body}</main>

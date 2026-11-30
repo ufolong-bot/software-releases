@@ -1,6 +1,7 @@
 # 软件下载站页面
 
 - 首页 `index.html`：选择软件、查看用途与可用平台；“了解软件”进入介绍，“版本下载”可直达下载页。首页不堆放指南、许可和未发布平台链接。
+- 本站“返回主站”就是返回软件下载首页 `https://software.piano.com.cn/`，不要链接到外部主域名；首页自身不显示重复返回入口。
 - `epaper-assistant/`：电子纸助手，Windows/Mac/iOS/安卓/鸿蒙五个平台位置。
 - `synco/`：节拍器，iOS/安卓/鸿蒙三个位置；iOS 链接官方 App Store。未提供的平台保留位置，无下载按钮。鸿蒙官方产品链接核验后设置 `build_pages.py` 的 HUAWEI。
 - 每款软件均有 `index.html`（默认介绍）、`download.html`（平台/版本/安装包）、`guide.html`（使用与安装）、`copyright.html`（版权许可）。四页属于同一软件，有统一导航和带当前位置的面包屑。共享白蓝样式为 `assets/catalog-v3.css`；旧CSS保留兼容缓存中的旧页。
