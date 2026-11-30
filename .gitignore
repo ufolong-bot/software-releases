@@ -1,0 +1,6 @@
+*.exe
+*.dmg
+*.pkg
+*.zip
+*.app/
+.staging/
