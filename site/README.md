@@ -11,3 +11,4 @@
 - 打包：`python site/package_site.py <已核对的现有整站包.zip> <新包.zip>`。仅覆盖此目录中的公开网页/图片/CSS，保留原隐私政策、签名 APK 及其他资源，不复制私有源码。勿上传旧整站包覆盖新版本。
 - 检查：`python site/check_site.py <新包.zip>`；再查看桌面/手机布局并核对真实下载链接和平台条件。
 - 原网站工程同步位置为 `D:/Codex/synco/Release/filing/piano-deployment/`；下载站的 Synco 页面对应其 `synco/android.html`，不要覆盖另一个支持站使用的 `synco/index.html`。
+- 组件版本、源码与许可说明直接在 `epaper-assistant/copyright.html#components` 阅读，修改时与 `products/epaper-assistant/THIRD_PARTY.md` 保持一致。最近完整检查见 `AUDIT-2026-11-30.md`，最新整站包为 `.staging/software-audit-fixes.zip`。
