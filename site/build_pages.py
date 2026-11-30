@@ -1,0 +1,132 @@
+"""Build the public software catalog and guides. No dependencies or private data."""
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parent
+GH = 'https://github.com/ufolong-bot/software-releases'
+WIN = GH + '/releases/download/epaper-windows-v0.9.0-rc3/'
+MAC = GH + '/releases/download/epaper-macos-v1.0.2/'
+APPLE = 'https://apps.apple.com/cn/app/id6833267692'
+# Set only after verifying the product's official Huawei AppGallery page.
+HUAWEI = None
+
+PRODUCTS = {
+    'epaper-assistant': {
+        'name': '电子纸助手', 'icon': 'icon.png',
+        'lead': '在电脑上，把电子纸里的 PDF 整理好。',
+        'description': '通过 USB 数据线连接 Sony DPT 和富士通 QUADERNO，在电脑上浏览目录、传输 PDF 乐谱、整理书籍与工作文档。',
+        'platforms': [('windows', 'Windows', '0.9.0-rc3 · 候选版'), ('mac', 'Mac', '1.0.2 · 预览版'), ('ios', 'iOS', None), ('android', '安卓', None), ('harmony', '鸿蒙', None)],
+        'features': [('传输与整理', '上传和下载 PDF，浏览文件夹、搜索当前目录、新建文件夹、重命名和删除。'), ('熟悉的文件操作', 'PDF 支持剪切、复制、粘贴。剪切后文件名变灰；移动时逐层选择目标文件夹，遇同名文件先询问是否覆盖。'), ('预览与打开', '选中 PDF 即可预览，双击在电脑上打开副本。电脑上的编辑不会自动传回电子纸。')],
+    },
+    'synco': {
+        'name': 'Synco 切分光影节拍器', 'icon': 'synco.png',
+        'lead': '用节拍声和同步光影，练习节奏。',
+        'description': '为日常练琴与节奏训练提供声音和光影提示，可调整速度、拍数、细分和逐拍重音。',
+        'platforms': [('ios', 'iOS / iPadOS', '1.3 · App Store'), ('android', '安卓', '1.3 · 构建 9'), ('harmony', '鸿蒙', '官方下载' if HUAWEI else None)],
+        'features': [('跟随曲目调整', '调整节拍速度、拍数、细分和逐拍重音，让节奏训练适应正在练习的曲目。'), ('用声音与光影提示节拍', '同步的光影帮助观察节拍与重音；在设置中选择音色、配色和光影样式。'), ('基础节拍离线使用', '首页基础节拍可离线使用。完整设置可通过免费邀请码解锁；各平台资格与恢复方式以应用内说明为准。')],
+    },
+}
+
+def write(path, content):
+    target = ROOT / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding='utf-8')
+
+def shell(title, description, body, slug=None, active='intro'):
+    prefix = '../' if slug else './'
+    name = PRODUCTS[slug]['name'] if slug else '软件下载'
+    nav = ''
+    if slug:
+        items = [('intro', './', '软件介绍'), ('downloads', './#downloads', '版本下载'), ('guide', 'guide.html', '使用指南'), ('copyright', 'copyright.html', '版权说明')]
+        nav = '<nav class="product-nav" aria-label="软件页面">' + ''.join(f'<a href="{url}"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,url,label in items) + '</nav>'
+    return f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)} · piano.com.cn</title>
+<link rel="stylesheet" href="{prefix}assets/catalog-v2.css"></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap"><a class="brand" href="{prefix}">piano.com.cn <span>软件下载</span></a><nav aria-label="网站导航"><a href="{prefix}"{' aria-current="page"' if not slug else ''}>软件目录</a><a href="https://piano.com.cn/">返回主站</a></nav></header>
+<main class="wrap" id="main">
+{('<nav class="breadcrumb" aria-label="当前位置"><a href="../">软件下载</a><span aria-hidden="true">/</span><a href="./">'+escape(name)+'</a></nav>') if slug else ''}
+{nav}{body}</main>
+<footer class="wrap"><nav aria-label="页脚"><a href="{prefix}">软件下载首页</a>{('<a href="guide.html">使用与安装</a><a href="copyright.html">版权与许可</a>') if slug else ''}</nav><p>piano.com.cn · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a></p></footer>
+</body></html>'''
+
+def platform_links(slug):
+    return '<ul class="platform-links">' + ''.join(f'<li><a href="{slug}/#{key}"><strong>{label}</strong><span>{version or "暂未提供"}</span></a></li>' for key,label,version in PRODUCTS[slug]['platforms']) + '</ul>'
+
+def root_page():
+    entries = ''
+    for slug,p in PRODUCTS.items():
+        entries += f'''<article class="catalog-entry" aria-labelledby="{slug}-title"><div class="product-heading"><img src="{slug}/{p['icon']}" width="52" height="52" alt=""><h2 id="{slug}-title"><a href="{slug}/">{p['name']}</a></h2></div><p class="description">{p['description']}</p>
+<p class="entry-links"><a href="{slug}/">软件介绍</a><a href="{slug}/guide.html">使用与安装</a><a href="{slug}/copyright.html">版权说明</a></p>{platform_links(slug)}</article>'''
+    write('index.html', shell('软件下载', '查看电子纸助手与Synco节拍器的介绍、各平台版本、使用指南、安装方法和版权说明。', f'<section class="directory-intro"><h1>软件下载</h1><p class="lead">先了解软件，再选择适合设备的版本。</p><p class="secondary">每款软件提供功能介绍、分平台下载、使用与安装说明。未提供的版本保留位置。</p></section><section aria-label="软件目录">{entries}</section>'))
+
+def package(title, text, label, url, secondary=False):
+    return f'<li><div><h4>{title}</h4><p>{text}</p></div><a class="button{" secondary-button" if secondary else ""}" href="{url}">{label}</a></li>'
+
+def release(slug, key, title, version, requirement, packages, links='', note=''):
+    return f'''<article class="platform" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h3 id="{key}-title">{title}</h3><p class="version">{version}</p></div><p class="requirements">{requirement}</p><ul class="packages">{packages}</ul><p class="release-links"><a href="guide.html#{key}">下载安装方法</a>{links}</p>{('<p class="small">'+note+'</p>') if note else ''}</article>'''
+
+def pending(key, label):
+    return f'<article class="platform unavailable" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h3 id="{key}-title">{label}</h3><p class="status">暂未提供</p></div><p class="secondary">版本与下载链接待补充。</p></article>'
+
+def epaper_releases():
+    win = package('单文件 EXE', '下载后直接运行，无需安装。约 54.4 MB。', '下载 Windows EXE', WIN+'EPaperAssistant-Windows-x64-v0.9.0-rc3.exe')
+    win += package('便携版 ZIP', '完整解压后运行，保留整个文件夹。约 54.3 MB。', '下载 Windows ZIP', WIN+'EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip', True)
+    mac = package('DMG 安装包', '打开后将应用拖入 Applications。约 52.2 MB。', '下载 Mac DMG', MAC+'EPaperAssistant-1.0.2-macOS-arm64.dmg')
+    mac += package('ZIP 应用包', '解压后将应用移入 Applications。约 44.6 MB。', '下载 Mac ZIP', MAC+'EPaperAssistant-1.0.2-macOS-arm64.zip', True)
+    return release('epaper-assistant','windows','Windows','0.9.0-rc3 · 候选版','x64 · 已在 Windows 11 构建与检查 · 尚未代码签名',win, f'<a href="{GH}/releases/tag/epaper-windows-v0.9.0-rc3">版本说明</a><a href="{WIN}EPaperAssistant-Windows-v0.9.0-rc3-SHA256SUMS.txt">SHA-256 校验</a>', 'Windows 10 和不同 USB 驱动环境仍待验证。') + release('epaper-assistant','mac','Mac','1.0.2 · 预览版','Apple Silicon（arm64）· macOS 26 及以上 · 不适用于 Intel Mac',mac, f'<a href="{GH}/releases/tag/epaper-macos-v1.0.2">版本说明</a><a href="{MAC}EPaperAssistant-macOS-v1.0.2-SHA256SUMS.txt">SHA-256 校验</a>', '临时签名，尚未通过 Apple 公证；其他 Mac 可能受到系统安全检查拦截。请勿关闭系统安全功能。') + ''.join(pending(key,label) for key,label in [('ios','iOS'),('android','安卓'),('harmony','鸿蒙')])
+
+def synco_releases():
+    ios = package('iPhone / iPad', '通过 Apple 官方 App Store 安装，版本以所在地区商店显示为准。', '前往 App Store', APPLE)
+    android = package('APK 安装包', '官网下载，使用原签名发布包。约 3.2 MB。', '下载安卓 APK', 'downloads/Synco-Android-1.3-release.apk')
+    harmony = release('synco','harmony','鸿蒙','官方应用市场','以官方商店显示为准', package('华为应用市场', '通过华为官方应用页面安装。','前往华为应用市场',HUAWEI)) if HUAWEI else pending('harmony','鸿蒙')
+    return release('synco','ios','iOS / iPadOS','1.3 · App Store','iOS 17.0 / iPadOS 17.0 及以上',ios, '<a href="https://synco.piano.com.cn/synco/privacy.html">iOS 隐私政策</a>') + release('synco','android','安卓','1.3 · 构建 9','Android 8.0 及以上',android, '<a href="android-privacy-1.3.html">安卓隐私政策</a>') + harmony
+
+def product_page(slug):
+    p = PRODUCTS[slug]
+    features = ''.join(f'<div><dt>{title}</dt><dd>{text}</dd></div>' for title,text in p['features'])
+    tabs = '<nav class="platform-jump" aria-label="选择平台">' + ''.join(f'<a href="#{key}">{label}</a>' for key,label,_ in p['platforms']) + '</nav>'
+    extra = '<p class="small">适配 Sony DPT-RP1、DPT-CP1 与富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接和文件操作实测记录；其他型号不能据识别支持视为实机通过。</p>' if slug=='epaper-assistant' else ''
+    story = '<section class="section reading"><h2>为什么做这个软件</h2><p>日常使用中，觉得 Sony 官方 Digital Paper App 不够好用，整理大量 PDF 乐谱和文档时不够顺手。因此，希望做一个更贴近电脑文件管理习惯的工具，让传文件、分文件夹和移动资料这些操作更直接。</p></section>' if slug=='epaper-assistant' else ''
+    content = f'''<section class="intro"><img class="app-icon" src="{p['icon']}" width="64" height="64" alt=""><h1>{p['name']}</h1><p class="lead">{p['lead']}</p><p class="description">{p['description']}</p><div class="actions"><a class="button" href="#downloads">选择平台与版本</a><a href="guide.html">查看使用指南</a></div></section>
+<section class="section" aria-labelledby="features-title"><h2 id="features-title">可以做什么</h2><dl class="features">{features}</dl>{extra}</section>
+<section class="section" id="downloads" aria-labelledby="downloads-title"><h2 id="downloads-title">版本下载</h2><p class="secondary">按平台选择安装包。未提供的平台暂不开放下载。</p>{tabs}{epaper_releases() if slug=='epaper-assistant' else synco_releases()}</section>
+<section class="section reading"><h2>开始使用</h2><p>下载安装方法、常用操作和使用限制集中在使用指南中；版权及第三方组件说明单独列出。</p><p class="entry-links"><a href="guide.html">使用与安装指南</a><a href="copyright.html">版权与许可说明</a></p></section>{story}'''
+    write(f'{slug}/index.html',shell(p['name'],p['description'],content,slug))
+
+def guide_page(slug):
+    name = PRODUCTS[slug]['name']
+    if slug=='epaper-assistant':
+        sections = '''<section class="section reading" id="windows"><h2>Windows 下载安装</h2><ol><li>在<a href="./#windows">Windows 下载区</a>选择单文件 EXE 或便携 ZIP。</li><li>EXE 下载后直接运行；ZIP 须完整解压，再启动目录中的程序，不要只取出 EXE。</li><li>此版尚未代码签名。若安全软件拦截，请先核对下载来源和 SHA-256；不要关闭系统安全防护。</li></ol></section>
+<section class="section reading" id="mac"><h2>Mac 下载安装</h2><ol><li>先确认使用 Apple Silicon 芯片，且系统为 macOS 26 或以上，再从<a href="./#mac">Mac 下载区</a>下载。</li><li>DMG：打开安装包，把“电子纸助手”拖入 Applications。ZIP：解压后把应用移入 Applications。</li><li>从 Applications 启动。当前是临时签名、未公证的预览版；若系统阻止启动，请保留提示并反馈，不要关闭系统安全功能。</li></ol><p>升级时替换应用即可，本机配对资料会保留。</p></section>
+<section class="section reading" id="connect"><h2>第一次连接电子纸</h2><ol><li>使用支持数据传输的 USB 线连接设备，保持设备唤醒。</li><li>软件侧栏只显示实际接入的设备；首次连接时输入电子纸屏幕上的验证码。</li><li>连接成功后浏览目录，上传或下载 PDF。不需要安装 Python，也无需在电子纸上安装辅助 APK。</li></ol></section>
+<section class="section reading"><h2>整理 PDF 文件</h2><dl class="features"><div><dt>上传与下载</dt><dd>上传 PDF 到当前目录，或将设备文件下载到电脑；上传和下载不会自动覆盖同名文件。</dd></div><div><dt>剪切、复制、粘贴</dt><dd>文件右键菜单可操作；Windows 使用 Ctrl+X/C/V，Mac 使用 Command+X/C/V。剪切后文件名变灰，Esc 取消剪切。</dd></div><div><dt>移动与覆盖</dt><dd>点击“移动”后逐层选择目标文件夹。移动或粘贴遇到同名文件先确认是否覆盖，默认取消；出现异常时刷新源和目标目录核对，不重复点击。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 自动预览，双击在电脑上打开副本；电脑上的编辑不会自动回传。</dd></div></dl></section>
+<section class="section reading"><h2>使用范围与检查</h2><p>剪贴板只用于当前设备内的 PDF；文件夹递归移动/复制、跨设备剪贴板、拖出到文件管理器和自动同步尚未开放。新增覆盖流程仍待各型号实机验收。</p><p>覆盖异常时，核对可能保留的“覆盖备份”文件。避免其他客户端同时改动相同文件。</p><p>SHA-256 清单在各平台下载区。Windows 用 PowerShell 的 Get-FileHash，Mac 用 shasum -a 256 核对下载文件。</p></section>
+<section class="section reading"><h2>iOS、安卓、鸿蒙</h2><p>这三个平台暂未提供公开下载；安装与使用说明会随正式提供的版本补充。</p></section>'''
+    else:
+        sections = '''<section class="section reading" id="ios"><h2>iPhone / iPad 下载安装</h2><ol><li>在<a href="./#ios">iOS 下载区</a>打开官方 App Store 页面。</li><li>核对应用名“Synco · 切分光影节拍器”和开发者“瑞 郭”，点击“获取”。</li><li>安装后从主屏幕打开。需要 iOS / iPadOS 17.0 或以上；版本和地区可用性以商店页面显示为准。</li></ol></section>
+<section class="section reading" id="android"><h2>安卓下载安装</h2><ol><li>在安卓手机浏览器中从<a href="./#android">安卓下载区</a>下载 1.3 APK。</li><li>在浏览器下载列表中打开 APK，按系统提示安装；如被询问，仅允许当前安装来源完成本次安装。</li><li>安装完成后打开 Synco，阅读并选择是否接受隐私说明。不同平台的安装包不能通用。</li></ol></section>
+<section class="section reading" id="harmony"><h2>鸿蒙下载安装</h2><p>鸿蒙版位置已保留，正式下载地址待补充。后续通过华为官方应用页面安装；当前没有提供 HAP 下载。</p></section>
+<section class="section reading"><h2>开始节奏练习</h2><ol><li>打开软件后，轻点上方光影区域开始或暂停。</li><li>通过速度控件调整节拍速度，再选择需要的拍数和细分。</li><li>点击拍点设置或取消重音，观察光影与声音同步提示。</li><li>需要时在设置中调整音色、配色和光影样式；完整设置可通过免费邀请码解锁。</li><li>练习结束后点暂停；后台和锁屏行为以所用平台的当前版本为准。</li></ol></section>
+<section class="section reading"><h2>邀请码与离线使用</h2><p>首页基础节拍无需邀请码即可离线使用。邀请码免费，不要求付费、评分或转发。</p><p>iOS 使用 iCloud 账号恢复资格；安卓使用其应用内的匿名邀请和恢复方式。不同平台的资格不要当作互通；换设备或重装前请阅读当前平台的恢复提示。</p><p>如果遇到问题，请记录设备型号、系统版本和现象，联系 <a href="mailto:guorui@piano.com.cn">guorui@piano.com.cn</a>；不要发送账号密码或验证码。</p></section>'''
+    write(f'{slug}/guide.html',shell(name+'使用与安装',name+'的下载安装方法、首次使用步骤及常用操作。',f'<section class="page-title"><h1>使用与安装</h1><p class="lead">{name}</p><p class="entry-links"><a href="./#downloads">返回版本下载</a><a href="./">查看软件介绍</a></p></section>'+sections,slug,'guide'))
+
+def copyright_page(slug):
+    name=PRODUCTS[slug]['name']
+    if slug=='epaper-assistant':
+        text=f'''<section class="section reading"><h2>软件与公开下载</h2><p>本网站提供电子纸助手的安装包和使用说明。公开下载不表示私有应用源码已经开源。Sony、Digital Paper、QUADERNO 等名称用于说明兼容设备，其商标归相应权利人所有。</p><p>第三方组件的版权和许可证继续适用，公开下载不改变这些组件原有的许可权利。</p></section>
+<section class="section reading"><h2>第三方组件与许可文件</h2><p>Windows 0.9.0-rc3 使用 Qt / PySide6 / Shiboken6、dpt-rp1-py、pySerial、Python 等组件。按对应 LGPL、MIT、BSD、PSF 等许可证分发，完整清单和许可全文见各版本的许可包。</p><ul><li><a href="{WIN}EPaperAssistant-ThirdPartyNotices-v0.9.0-rc3.zip">Windows 0.9.0-rc3 第三方许可 ZIP</a></li><li><a href="{MAC}EPaperAssistant-macOS-v1.0.2-ThirdPartyNotices.zip">Mac 1.0.2 第三方许可 ZIP</a></li><li><a href="{GH}/blob/main/products/epaper-assistant/THIRD_PARTY.md">组件版本、对应上游源码与许可说明</a></li></ul><p>Mac 的实际依赖清单和许可同时包含在应用 Contents/Resources/licenses 中。不同平台的依赖版本可能不同，请查阅对应发布包。</p></section>
+<section class="section reading"><h2>Qt / PySide6 的 LGPL 权利</h2><p>Windows 版采用 LGPLv3 选项，动态链接未修改的共享库。允许为调试这些库的修改而进行必要的逆向工程；对应源码和许可说明见上述组件页面。</p><p>如需替换接口兼容的共享库，请使用便携版，退出程序并备份目录后按组件说明操作，保持插件与依赖一致。</p></section>'''
+    else:
+        text='''<section class="section reading"><h2>作者与版权</h2><p>© 2026 郭瑞。Synco · 切分光影节拍器，作者：郭瑞（西安音乐学院）。</p><p>联系：<a href="mailto:guorui@piano.com.cn">guorui@piano.com.cn</a>。软件可从本网站或对应官方应用商店下载；提供下载不表示应用源码已开源。</p><p>软件使用的第三方组件仍遵循各自的版权和许可证；App Store、华为应用市场及平台名称的权利归相应权利人所有。</p></section>
+<section class="section reading"><h2>免费使用与邀请码</h2><p>首页基础节拍可免费使用，完整设置通过免费邀请码解锁。邀请码不出售，不以付费、评分或转发为条件。</p></section>
+<section class="section reading"><h2>隐私与备案</h2><ul><li><a href="https://synco.piano.com.cn/synco/privacy.html">iOS 隐私政策</a></li><li><a href="android-privacy-1.3.html">安卓 1.3 隐私政策</a></li></ul><p>App 备案号：陕ICP备2026030265号-2A。网站备案号：陕ICP备2026030265号-1。</p></section>'''
+    write(f'{slug}/copyright.html',shell(name+'版权说明',name+'的作者、版权与第三方许可说明。',f'<section class="page-title"><h1>版权与许可</h1><p class="lead">{name}</p></section>'+text,slug,'copyright'))
+
+root_page()
+for slug in PRODUCTS:
+    product_page(slug)
+    guide_page(slug)
+    copyright_page(slug)
+print('Built catalog and two products: introductions, platform downloads, guides, copyright pages.')
