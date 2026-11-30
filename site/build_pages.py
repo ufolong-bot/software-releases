@@ -9,6 +9,7 @@ MAC = GH + '/releases/download/epaper-macos-v1.0.2/'
 APPLE = 'https://apps.apple.com/cn/app/id6833267692'
 # Verified on Huawei's public listing: Synco, developer 郭瑞, 1.3, HarmonyOS 5+.
 HUAWEI = 'https://appgallery.huawei.com/app/detail?id=com.ufolong.synco'
+VIVO = 'https://h5.appstore.vivo.com.cn/#/details?search_word=synco%20%E5%85%89%E5%BD%B1&search_action=0&origin_word&app_id=5549732&app_pos=1&source=5&appId=5549732&frompage=searchResultApp&listpos=1'
 
 PRODUCTS = {
     'epaper-assistant': {
@@ -89,6 +90,7 @@ def epaper_releases():
 def synco_releases():
     ios = package('iPhone / iPad', '通过 Apple 官方 App Store 安装，版本以所在地区商店显示为准。', '前往 App Store', APPLE)
     android = package('APK 安装包', '官网下载，使用原签名发布包。约 3.2 MB。', '下载安卓 APK', 'downloads/Synco-Android-1.3-release.apk')
+    android += package('vivo 应用商店', '通过 vivo 应用商店安装。', '前往 vivo 应用商店', VIVO)
     harmony = release('synco','harmony','鸿蒙','1.3 · 华为应用市场','HarmonyOS 5 及以上 · 手机、折叠屏与平板', package('华为应用市场', '通过华为官方应用页面安装，版本和设备支持以商店显示为准。','前往华为应用市场',HUAWEI)) if HUAWEI else pending('harmony','鸿蒙')
     return release('synco','ios','iOS / iPadOS','1.3 · App Store','iOS 17.0 / iPadOS 17.0 及以上',ios, '<a href="https://synco.piano.com.cn/synco/privacy.html">iOS 隐私政策</a>') + release('synco','android','安卓','1.3 · 构建 9','Android 8.0 及以上',android, '<a href="android-privacy-1.3.html">安卓隐私政策</a>') + harmony
 
