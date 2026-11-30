@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="电子纸助手：通过 USB 在 Windows 和 Mac 上管理 Sony DPT 与富士通 QUADERNO 的 PDF 乐谱、书籍和文档。分平台下载 EXE、便携 ZIP、Mac DMG 和 ZIP。">
+  <title>电子纸助手 · 下载与使用说明</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#downloads">跳到版本下载</a>
+  <header class="wrap"><a class="brand" href="../">piano.com.cn</a><nav aria-label="页面导航"><a href="../">全部软件</a><a href="#downloads">下载软件</a></nav></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <img class="app-icon" src="icon.png" width="64" height="64" alt="">
+      <h1 id="title">电子纸助手</h1>
+      <p class="lead">在电脑上，把电子纸里的 PDF 整理好。</p>
+      <p class="description">用 USB 数据线连接 Sony DPT 或富士通 QUADERNO，在 Windows 和 Mac 上浏览目录、传输乐谱、整理书籍与工作文档。无需安装 Python，也不需要在电子纸上安装辅助 APK。</p>
+      <a class="button" href="#downloads">选择你的电脑版本</a>
+      <p class="small">当前提供 Windows 候选版和 Mac 预览版，适用条件见下方。</p>
+    </section>
+
+    <section class="section" id="downloads" aria-labelledby="download-title">
+      <h2 id="download-title">按电脑系统下载</h2>
+      <p class="secondary">两个平台独立更新。请选择对应系统、芯片和安装包格式。</p>
+      <article class="platform" aria-labelledby="windows-title">
+        <div class="platform-heading"><h3 id="windows-title">Windows</h3><p>0.9.0-rc3 <span class="status">候选版</span></p></div>
+        <p class="requirements">x64 · 已在 Windows 11 构建与检查 · 尚未代码签名</p>
+        <ul class="packages">
+          <li><div><h4>单文件 EXE</h4><p>下载后直接运行，无需安装。约 54.4 MB。</p></div><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-v0.9.0-rc3.exe">下载 Windows EXE</a></li>
+          <li><div><h4>便携版 ZIP</h4><p>完整解压后运行，请保留整个文件夹。约 54.3 MB。</p></div><a class="button secondary-button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip">下载 Windows ZIP</a></li>
+        </ul>
+        <p class="release-links"><a href="https://github.com/ufolong-bot/software-releases/releases/tag/epaper-windows-v0.9.0-rc3">版本说明与第三方许可</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-v0.9.0-rc3-SHA256SUMS.txt">SHA-256 校验</a></p>
+        <p class="small">Windows 10 和不同 USB 驱动环境仍待验证。</p>
+      </article>
+
+      <article class="platform" aria-labelledby="mac-title">
+        <div class="platform-heading"><h3 id="mac-title">Mac</h3><p>1.0.2 <span class="status">预览版</span></p></div>
+        <p class="requirements">Apple Silicon（arm64）· macOS 26 及以上 · 不适用于 Intel Mac</p>
+        <ul class="packages">
+          <li><div><h4>DMG 安装包</h4><p>打开后将“电子纸助手”拖入 Applications。约 52.2 MB。</p></div><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg">下载 Mac DMG</a></li>
+          <li><div><h4>ZIP 应用包</h4><p>解压后将应用移入 Applications。约 44.6 MB。</p></div><a class="button secondary-button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip">下载 Mac ZIP</a></li>
+        </ul>
+        <p class="release-links"><a href="https://github.com/ufolong-bot/software-releases/releases/tag/epaper-macos-v1.0.2">版本说明与第三方许可</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-macOS-v1.0.2-SHA256SUMS.txt">SHA-256 校验</a></p>
+        <p class="small">采用临时签名，尚未通过 Apple 公证，其他 Mac 可能受到系统安全检查拦截。请勿关闭系统安全功能。</p>
+      </article>
+      <p class="small">安装包由 GitHub Releases 提供。若下载无法开始，请打开对应平台的“版本说明”页面下载。</p>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 id="features-title">传文件，也能整理文件</h2>
+      <dl class="features">
+        <div><dt>上传与下载 PDF</dt><dd>把新乐谱传入设备，将电子纸中的文档保存到电脑。</dd></div>
+        <div><dt>熟悉的文件操作</dt><dd>浏览和搜索当前目录，新建文件夹、重命名、删除；PDF 支持剪切、复制、粘贴，剪切后文件名变灰。</dd></div>
+        <div><dt>逐层选择移动位置</dt><dd>在文件夹列表中选择目标，无需输入长路径。移动、粘贴遇到同名文件时，先询问是否覆盖。</dd></div>
+        <div><dt>预览后再打开</dt><dd>选中 PDF 即可预览，双击在电脑上打开副本。电脑上的修改不会自动传回电子纸。</dd></div>
+      </dl>
+    </section>
+    <section class="section reading" aria-labelledby="devices-title">
+      <h2 id="devices-title">设备与首次连接</h2>
+      <p>适配 Sony DPT-RP1、DPT-CP1 和富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接与文件操作实测记录；其他富士通型号主要完成识别和协议适配，尚未逐款实测。</p>
+      <ol><li>下载适合电脑的版本并启动。</li><li>使用支持数据传输的 USB 线接入电子纸，保持设备唤醒。</li><li>首次连接时，在电脑上输入电子纸屏幕显示的配对验证码。</li><li>连接成功后，浏览目录并上传、下载或整理 PDF。</li></ol>
+      <p class="small">当前不提供文件夹递归移动/复制、跨设备剪贴板或自动同步。新增覆盖流程仍待各型号实机验收；详细测试范围、使用说明与限制请查看<a href="https://github.com/ufolong-bot/software-releases/blob/main/products/epaper-assistant/README.md">完整说明</a>。</p>
+    </section>
+    <section class="section reading" aria-labelledby="story-title">
+      <h2 id="story-title">为什么做这个软件</h2>
+      <p>开发电子纸助手的起因很简单：日常使用中，觉得 Sony 官方 Digital Paper App 不够好用，整理大量 PDF 乐谱和文档时不够顺手。因此，希望做一个更贴近电脑文件管理习惯的工具，让传文件、分文件夹和移动资料这些常用操作更直接。</p>
+    </section>
+  </main>
+  <footer class="wrap"><p>piano.com.cn <span>·</span> <a href="../">全部软件</a> <span>·</span> <a href="https://github.com/ufolong-bot/software-releases">历史版本与公开下载仓库</a></p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a></footer>
+</body>
+</html>
