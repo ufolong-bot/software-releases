@@ -125,3 +125,8 @@
 - Windows/Mac共10项Release资产完整下载，大小、GitHub digest及发布校验清单通过，ZIP CRC通过；原安卓1.3构建9 APK大小/哈希/CRC通过。Apple官方lookup与华为产品页确认Synco1.3和系统条件。电子纸移动平台仍未公开发布，无假下载。
 - software-downloads-008于12:36:09提交并成功；缓存任务3y1ag11m1ldv于12:36:53创建并成功。21项公网文件与新包一致，原APK及隐私保留。本站组件链接和390px新样式实看通过，临时浏览器视口/缓存恢复，未调整用户Chrome。
 - 已镜像版权页及公共CSS到原Synco网站源并追加HANDOFF，其他修改不代提交。最新包.staging/software-audit-fixes.zip，详细网络及上线证据.staging/full-audit-2026-11-30/，临时文件不上传。后续从最新site/生成并覆盖此包，客户端各平台独立发版时更新相应链接。无本站发布阻碍；备案外部官网可用性待其恢复。
+
+## 2026-11-30 Synco vivo 入口已上线
+
+- software-downloads-009 部署成功。Synco 下载页安卓区新增 vivo 应用商店按钮，使用用户提供的完整应用详情 URL（应用 ID 5549732）；保留原 APK、华为、苹果和其他站点文件。
+- CloudBase 仅刷新 Synco 下载页 URL。正式页面已显示按钮，实点打开 vivo 详情并看到“Synco 切分光影节拍器”。未做设备安装测试。
