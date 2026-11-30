@@ -36,39 +36,45 @@ def shell(title, description, body, slug=None, active='intro'):
     prefix = '../' if slug else './'
     name = PRODUCTS[slug]['name'] if slug else '软件下载'
     nav = ''
+    crumb = ''
     if slug:
-        items = [('intro', './', '软件介绍'), ('downloads', './#downloads', '版本下载'), ('guide', 'guide.html', '使用指南'), ('copyright', 'copyright.html', '版权说明')]
+        items = [('intro', './', '软件介绍'), ('downloads', 'download.html', '版本下载'), ('guide', 'guide.html', '使用与安装'), ('copyright', 'copyright.html', '版权说明')]
         nav = '<nav class="product-nav" aria-label="软件页面">' + ''.join(f'<a href="{url}"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,url,label in items) + '</nav>'
+        current = next(label for key,_,label in items if key == active)
+        crumb = '<nav class="breadcrumb" aria-label="当前位置"><a href="../">软件目录</a><span aria-hidden="true">/</span>'
+        crumb += ('<span aria-current="page">'+escape(name)+'</span>') if active=='intro' else ('<a href="./">'+escape(name)+'</a><span aria-hidden="true">/</span><span aria-current="page">'+current+'</span>')
+        crumb += '</nav>'
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)} · piano.com.cn</title>
-<link rel="stylesheet" href="{prefix}assets/catalog-v2.css"></head><body>
+<link rel="stylesheet" href="{prefix}assets/catalog-v3.css"></head><body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="wrap"><a class="brand" href="{prefix}">piano.com.cn <span>软件下载</span></a><nav aria-label="网站导航"><a href="{prefix}"{' aria-current="page"' if not slug else ''}>软件目录</a><a href="https://piano.com.cn/">返回主站</a></nav></header>
 <main class="wrap" id="main">
-{('<nav class="breadcrumb" aria-label="当前位置"><a href="../">软件下载</a><span aria-hidden="true">/</span><a href="./">'+escape(name)+'</a></nav>') if slug else ''}
+{crumb}
 {nav}{body}</main>
-<footer class="wrap"><nav aria-label="页脚"><a href="{prefix}">软件下载首页</a>{('<a href="guide.html">使用与安装</a><a href="copyright.html">版权与许可</a>') if slug else ''}</nav><p>piano.com.cn · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a></p></footer>
+<footer class="wrap"><nav aria-label="页脚"><a href="{prefix}">软件下载首页</a>{('<a href="copyright.html">版权与许可</a>') if slug else ''}</nav><p>piano.com.cn · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a></p></footer>
 </body></html>'''
 
 def platform_links(slug):
-    return '<ul class="platform-links">' + ''.join(f'<li><a href="{slug}/#{key}"><strong>{label}</strong><span>{version or "暂未提供"}</span></a></li>' for key,label,version in PRODUCTS[slug]['platforms']) + '</ul>'
+    available = [label for _,label,version in PRODUCTS[slug]['platforms'] if version]
+    return '<p class="platform-summary"><span>可用平台</span>' + ' / '.join(available) + '</p>'
 
 def root_page():
     entries = ''
     for slug,p in PRODUCTS.items():
         entries += f'''<article class="catalog-entry" aria-labelledby="{slug}-title"><div class="product-heading"><img src="{slug}/{p['icon']}" width="52" height="52" alt=""><h2 id="{slug}-title"><a href="{slug}/">{p['name']}</a></h2></div><p class="description">{p['description']}</p>
-<p class="entry-links"><a href="{slug}/">软件介绍</a><a href="{slug}/guide.html">使用与安装</a><a href="{slug}/copyright.html">版权说明</a></p>{platform_links(slug)}</article>'''
-    write('index.html', shell('软件下载', '查看电子纸助手与Synco节拍器的介绍、各平台版本、使用指南、安装方法和版权说明。', f'<section class="directory-intro"><h1>软件下载</h1><p class="lead">先了解软件，再选择适合设备的版本。</p><p class="secondary">每款软件提供功能介绍、分平台下载、使用与安装说明。未提供的版本保留位置。</p></section><section aria-label="软件目录">{entries}</section>'))
+{platform_links(slug)}<p class="catalog-actions"><a class="button" href="{slug}/">了解软件</a><a class="text-action" href="{slug}/download.html">版本下载</a></p></article>'''
+    write('index.html', shell('软件下载', '选择软件，查看功能介绍、分平台下载、使用安装指南和版权说明。', f'<section class="directory-intro"><h1>软件下载</h1><p class="lead">选择软件，找到适合你的版本。</p></section><section class="catalog-grid" aria-label="软件目录">{entries}</section>'))
 
 def package(title, text, label, url, secondary=False):
-    return f'<li><div><h4>{title}</h4><p>{text}</p></div><a class="button{" secondary-button" if secondary else ""}" href="{url}">{label}</a></li>'
+    return f'<li><div><h3>{title}</h3><p>{text}</p></div><a class="button{" secondary-button" if secondary else ""}" href="{url}">{label}</a></li>'
 
 def release(slug, key, title, version, requirement, packages, links='', note=''):
-    return f'''<article class="platform" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h3 id="{key}-title">{title}</h3><p class="version">{version}</p></div><p class="requirements">{requirement}</p><ul class="packages">{packages}</ul><p class="release-links"><a href="guide.html#{key}">下载安装方法</a>{links}</p>{('<p class="small">'+note+'</p>') if note else ''}</article>'''
+    return f'''<article class="platform" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h2 id="{key}-title">{title}</h2><p class="version">{version}</p></div><p class="requirements">{requirement}</p><ul class="packages">{packages}</ul><p class="release-links"><a href="guide.html#{key}">下载安装方法</a>{links}</p>{('<p class="small">'+note+'</p>') if note else ''}</article>'''
 
 def pending(key, label):
-    return f'<article class="platform unavailable" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h3 id="{key}-title">{label}</h3><p class="status">暂未提供</p></div><p class="secondary">版本与下载链接待补充。</p></article>'
+    return f'<article class="platform unavailable" id="{key}" aria-labelledby="{key}-title"><div class="platform-heading"><h2 id="{key}-title">{label}</h2><p class="status">暂未提供</p></div><p class="secondary">版本与下载链接待补充。</p></article>'
 
 def epaper_releases():
     win = package('单文件 EXE', '下载后直接运行，无需安装。约 54.4 MB。', '下载 Windows EXE', WIN+'EPaperAssistant-Windows-x64-v0.9.0-rc3.exe')
@@ -86,14 +92,20 @@ def synco_releases():
 def product_page(slug):
     p = PRODUCTS[slug]
     features = ''.join(f'<div><dt>{title}</dt><dd>{text}</dd></div>' for title,text in p['features'])
-    tabs = '<nav class="platform-jump" aria-label="选择平台">' + ''.join(f'<a href="#{key}">{label}</a>' for key,label,_ in p['platforms']) + '</nav>'
     extra = '<p class="small">适配 Sony DPT-RP1、DPT-CP1 与富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接和文件操作实测记录；其他型号不能据识别支持视为实机通过。</p>' if slug=='epaper-assistant' else ''
     story = '<section class="section reading"><h2>为什么做这个软件</h2><p>日常使用中，觉得 Sony 官方 Digital Paper App 不够好用，整理大量 PDF 乐谱和文档时不够顺手。因此，希望做一个更贴近电脑文件管理习惯的工具，让传文件、分文件夹和移动资料这些操作更直接。</p></section>' if slug=='epaper-assistant' else ''
-    content = f'''<section class="intro"><img class="app-icon" src="{p['icon']}" width="64" height="64" alt=""><h1>{p['name']}</h1><p class="lead">{p['lead']}</p><p class="description">{p['description']}</p><div class="actions"><a class="button" href="#downloads">选择平台与版本</a><a href="guide.html">查看使用指南</a></div></section>
+    heading = 'Synco <span class="product-subtitle">切分光影节拍器</span>' if slug=='synco' else p['name']
+    content = f'''<section class="intro"><img class="app-icon" src="{p['icon']}" width="64" height="64" alt=""><h1>{heading}</h1><p class="lead">{p['lead']}</p><p class="description">{p['description']}</p><div class="actions"><a class="button" href="download.html">下载软件</a><a href="guide.html">使用与安装</a></div></section>
 <section class="section" aria-labelledby="features-title"><h2 id="features-title">可以做什么</h2><dl class="features">{features}</dl>{extra}</section>
-<section class="section" id="downloads" aria-labelledby="downloads-title"><h2 id="downloads-title">版本下载</h2><p class="secondary">按平台选择安装包。未提供的平台暂不开放下载。</p>{tabs}{epaper_releases() if slug=='epaper-assistant' else synco_releases()}</section>
-<section class="section reading"><h2>开始使用</h2><p>下载安装方法、常用操作和使用限制集中在使用指南中；版权及第三方组件说明单独列出。</p><p class="entry-links"><a href="guide.html">使用与安装指南</a><a href="copyright.html">版权与许可说明</a></p></section>{story}'''
+{story}'''
     write(f'{slug}/index.html',shell(p['name'],p['description'],content,slug))
+
+def download_page(slug):
+    p=PRODUCTS[slug]
+    tabs='<nav class="platform-jump" aria-label="选择平台">'+''.join(f'<a href="#{key}">{label}</a>' for key,label,_ in p['platforms'])+'</nav>'
+    content=f'<section class="page-title" id="downloads"><h1>版本下载</h1><p class="lead">{p["name"]}</p><p class="secondary">选择你的设备平台，再下载对应版本。安装步骤可在各平台条目中查看。</p>{tabs}</section>'
+    content+=epaper_releases() if slug=='epaper-assistant' else synco_releases()
+    write(f'{slug}/download.html',shell(p['name']+'版本下载',p['name']+'的各平台版本、系统要求与安装包下载。',content,slug,'downloads'))
 
 def guide_page(slug):
     name = PRODUCTS[slug]['name']
@@ -110,7 +122,8 @@ def guide_page(slug):
 <section class="section reading" id="harmony"><h2>鸿蒙下载安装</h2><ol><li>在 HarmonyOS 5 或以上的设备中，从<a href="./#harmony">鸿蒙下载区</a>打开华为官方应用页面。</li><li>核对应用名“Synco 切分光影节拍器”和开发者“郭瑞”，在华为应用市场按提示安装。</li><li>安装完成后打开应用。电脑浏览器显示的是应用预览页，请在兼容的鸿蒙设备中完成安装；无需手动安装开发用 HAP。</li></ol></section>
 <section class="section reading"><h2>开始节奏练习</h2><ol><li>打开软件后，轻点上方光影区域开始或暂停。</li><li>通过速度控件调整节拍速度，再选择需要的拍数和细分。</li><li>点击拍点设置或取消重音，观察光影与声音同步提示。</li><li>需要时在设置中调整音色、配色和光影样式；完整设置可通过免费邀请码解锁。</li><li>练习结束后点暂停；后台和锁屏行为以所用平台的当前版本为准。</li></ol></section>
 <section class="section reading"><h2>邀请码与离线使用</h2><p>首页基础节拍无需邀请码即可离线使用。邀请码免费，不要求付费、评分或转发。</p><p>iOS 使用 iCloud 账号恢复资格；安卓、鸿蒙使用其应用内的匿名邀请和恢复方式，换机或重装前请保存恢复码。不同平台的资格不要当作互通，请阅读当前平台的恢复提示。</p><p>如果遇到问题，请记录设备型号、系统版本和现象，联系 <a href="mailto:guorui@piano.com.cn">guorui@piano.com.cn</a>；不要发送账号密码或验证码。</p></section>'''
-    write(f'{slug}/guide.html',shell(name+'使用与安装',name+'的下载安装方法、首次使用步骤及常用操作。',f'<section class="page-title"><h1>使用与安装</h1><p class="lead">{name}</p><p class="entry-links"><a href="./#downloads">返回版本下载</a><a href="./">查看软件介绍</a></p></section>'+sections,slug,'guide'))
+    sections = sections.replace('href="./#', 'href="download.html#')
+    write(f'{slug}/guide.html',shell(name+'使用与安装',name+'的下载安装方法、首次使用步骤及常用操作。',f'<section class="page-title"><h1>使用与安装</h1><p class="lead">{name}</p></section>'+sections,slug,'guide'))
 
 def copyright_page(slug):
     name=PRODUCTS[slug]['name']
@@ -127,6 +140,7 @@ def copyright_page(slug):
 root_page()
 for slug in PRODUCTS:
     product_page(slug)
+    download_page(slug)
     guide_page(slug)
     copyright_page(slug)
 print('Built catalog and two products: introductions, platform downloads, guides, copyright pages.')

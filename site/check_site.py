@@ -34,9 +34,10 @@ with ZipFile(sys.argv[1]) as archive:
             if url.fragment:
                 assert path in pages and unquote(url.fragment) in pages[path].ids, (name, ref, 'missing anchor')
             count += 1
-    assert {'windows', 'mac', 'ios', 'android', 'harmony'} <= pages['epaper-assistant/index.html'].ids
-    assert {'ios', 'android', 'harmony'} <= pages['synco/index.html'].ids
+    assert {'windows', 'mac', 'ios', 'android', 'harmony'} <= pages['epaper-assistant/download.html'].ids
+    assert {'ios', 'android', 'harmony'} <= pages['synco/download.html'].ids
     for product in ('epaper-assistant', 'synco'):
-        for suffix in ('index.html', 'guide.html', 'copyright.html'):
+        assert not {'windows', 'mac', 'ios', 'android', 'harmony'} & pages[f'{product}/index.html'].ids
+        for suffix in ('index.html', 'download.html', 'guide.html', 'copyright.html'):
             assert f'{product}/{suffix}' in pages
     print(f'PASS: {len(pages)} HTML pages, {count} internal references, platform positions and all guides/copyright pages.')
