@@ -4,7 +4,7 @@
 
 | 软件 | Windows | macOS | 使用说明 |
 | --- | --- | --- | --- |
-| 电子纸助手 | [0.9.0-rc3 下载](https://github.com/ufolong-bot/software-releases/releases/tag/epaper-windows-v0.9.0-rc3) | Mac 1.0.2 安装包待上传 | [查看说明](products/epaper-assistant/README.md) |
+| 电子纸助手 | [0.9.0-rc3 下载](https://github.com/ufolong-bot/software-releases/releases/tag/epaper-windows-v0.9.0-rc3) | [1.0.2 预览版下载](https://github.com/ufolong-bot/software-releases/releases/tag/epaper-macos-v1.0.2) | [查看说明](products/epaper-assistant/README.md) |
 
 ## 下载方式
 

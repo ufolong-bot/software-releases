@@ -24,7 +24,19 @@
 
 ## Mac 1.0.2
 
-安装包已在 Mac 构建并本机安装验证，正等待上传到本仓库。目标为 Apple Silicon（arm64）、macOS 26 或更高版本；当前采用临时签名，未通过 Apple 公证。下载链接会在上传完成后补充。
+- [DMG 安装包](https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg)
+- [ZIP 应用包](https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip)
+- [版本说明、使用说明及 SHA-256 校验](https://github.com/ufolong-bot/software-releases/releases/tag/epaper-macos-v1.0.2)
+
+适用 Apple Silicon（arm64）、macOS 26 或更高版本，不适用于 Intel Mac。打开 DMG，将“电子纸助手”拖入 Applications；或解压 ZIP 后移动应用，无需安装 Python。
+
+这是采用 ad-hoc 临时签名、尚未通过 Apple 公证的预览版，其他 Mac 可能受到 Gatekeeper 拦截；不是已公证稳定版，请勿关闭系统安全功能。升级只替换应用，保留本机配对资料。
+
+支持设备内 PDF 剪切/复制/粘贴（Command+X/C/V）、移动目录选择、同名覆盖确认、剪切灰色状态和 Esc 取消。覆盖保护及限制与上述 Windows 说明一致；上传和下载仍不覆盖同名文件。
+
+Mac 本地回归共61项：60通过、1项平台专用用例跳过；已完成打包/安装后的启动与PDF渲染、签名完整性及文件校验。本版新增设备写入、覆盖清理及长期稳定性尚待实机验收；历史CP1/A5C连接验证不代表新增功能已全部验收。第三方许可与实际依赖清单包含在应用 Contents/Resources/licenses 以及本次发布的 ThirdPartyNotices ZIP 中。
+
+Mac 可运行 `shasum -a 256 <文件路径>` 核对下载文件。
 
 ## 校验与第三方组件
 
