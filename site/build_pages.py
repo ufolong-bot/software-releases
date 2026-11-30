@@ -37,6 +37,8 @@ def shell(title, description, body, slug=None, active='intro'):
     name = PRODUCTS[slug]['name'] if slug else '软件下载'
     nav = ''
     crumb = ''
+    intro = bool(slug and active=='intro')
+    product_style = '<link rel="stylesheet" href="../assets/product-v1.css">' if intro else ''
     if slug:
         items = [('intro', './', '软件介绍'), ('downloads', 'download.html', '版本下载'), ('guide', 'guide.html', '使用与安装'), ('copyright', 'copyright.html', '版权说明')]
         nav = '<nav class="product-nav" aria-label="软件页面">' + ''.join(f'<a href="{url}"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,url,label in items) + '</nav>'
@@ -47,7 +49,7 @@ def shell(title, description, body, slug=None, active='intro'):
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)} · piano.com.cn</title>
-<link rel="stylesheet" href="{prefix}assets/catalog-v3.css"></head><body>
+<link rel="stylesheet" href="{prefix}assets/catalog-v3.css">{product_style}</head><body{' class="product-introduction"' if intro else ''}>
 <a class="skip" href="#main">跳到正文</a>
 <header class="wrap"><a class="brand" href="{prefix}">piano.com.cn <span>软件下载</span></a><nav aria-label="网站导航"><a href="{prefix}"{' aria-current="page"' if not slug else ''}>软件目录</a><a href="https://piano.com.cn/">返回主站</a></nav></header>
 <main class="wrap" id="main">
@@ -95,9 +97,13 @@ def product_page(slug):
     extra = '<p class="small">适配 Sony DPT-RP1 / CP1 与富士通 QUADERNO A4/A5。<a href="guide.html#compatibility">查看兼容性与使用范围</a>。</p>' if slug=='epaper-assistant' else ''
     story = '<section class="section reading"><h2>为什么做这个软件</h2><p>日常使用中，觉得 Sony 官方 Digital Paper App 不够好用，整理大量 PDF 乐谱和文档时不够顺手。因此，希望做一个更贴近电脑文件管理习惯的工具，让传文件、分文件夹和移动资料这些操作更直接。</p></section>' if slug=='epaper-assistant' else ''
     heading = 'Synco <span class="product-subtitle">切分光影节拍器</span>' if slug=='synco' else p['name']
-    content = f'''<section class="intro"><img class="app-icon" src="{p['icon']}" width="64" height="64" alt=""><h1>{heading}</h1><p class="lead">{p['lead']}</p><p class="description">{p['description']}</p><div class="actions"><a class="button" href="download.html">下载软件</a><a href="guide.html">使用与安装</a></div></section>
-<section class="section" aria-labelledby="features-title"><h2 id="features-title">可以做什么</h2><dl class="features">{features}</dl>{extra}</section>
-{story}'''
+    line = '让节奏，以光影自然流动。' if slug=='synco' else '让电子纸里的文件，井然有序。'
+    platforms = 'iOS / iPadOS · 安卓 · 鸿蒙' if slug=='synco' else 'Windows · Mac · USB 有线连接'
+    visual = '<div class="phone-visual"><img src="synco-screen.webp" width="540" height="1200" alt="Synco 真实手机界面：80 BPM、节拍调节与蓝色光影提示" fetchpriority="high"></div>' if slug=='synco' else '<div class="desktop-visual"><img src="desktop-screen.webp" width="1360" height="860" alt="电子纸助手 Windows 当前界面，使用隔离演示资料展示目录、文件操作与 PDF 预览" fetchpriority="high"></div>'
+    feature_title = '把注意力，留给每一拍。' if slug=='synco' else '让整理，更加顺手。'
+    content = f'''<section class="product-hero {'hero-phone' if slug=='synco' else 'hero-desktop'}" aria-labelledby="product-title"><div class="hero-copy"><img class="app-icon" src="{p['icon']}" width="56" height="56" alt=""><h1 id="product-title">{heading}</h1><p class="hero-line">{line}</p><p class="hero-description">{p['description']}</p><div class="actions"><a class="button" href="download.html">下载软件</a><a href="guide.html">使用与安装</a></div><p class="hero-platforms">{platforms}</p></div>{visual}</section>
+<section class="section product-features" aria-labelledby="features-title"><h2 id="features-title">{feature_title}</h2><dl class="features">{features}</dl>{extra}</section>
+{story}<section class="product-close"><h2>开始使用{p['name'] if slug=='epaper-assistant' else ' Synco'}</h2><a class="button" href="download.html">选择平台与版本</a></section>'''
     write(f'{slug}/index.html',shell(p['name'],p['description'],content,slug))
 
 def download_page(slug):

@@ -4,6 +4,7 @@
 - `epaper-assistant/`：电子纸助手，Windows/Mac/iOS/安卓/鸿蒙五个平台位置。
 - `synco/`：节拍器，iOS/安卓/鸿蒙三个位置；iOS 链接官方 App Store。未提供的平台保留位置，无下载按钮。鸿蒙官方产品链接核验后设置 `build_pages.py` 的 HUAWEI。
 - 每款软件均有 `index.html`（默认介绍）、`download.html`（平台/版本/安装包）、`guide.html`（使用与安装）、`copyright.html`（版权许可）。四页属于同一软件，有统一导航和带当前位置的面包屑。共享白蓝样式为 `assets/catalog-v3.css`；旧CSS保留兼容缓存中的旧页。
+- 介绍页使用独立 `assets/product-v1.css`，按官网式首屏展示真实产品界面；目录/下载/指南/版权页维持简洁样式。设计约定及图片来源见 `DESIGN.md`。
 - 安装包直接链接到各平台独立的 GitHub Release，禁止使用全仓库 latest 或源码 ZIP 作为安装包。
 - 生成：`python site/build_pages.py`。页面是静态 HTML，不需要浏览器执行脚本。
 - 打包：`python site/package_site.py <已核对的现有整站包.zip> <新包.zip>`。仅覆盖此目录中的公开网页/图片/CSS，保留原隐私政策、签名 APK 及其他资源，不复制私有源码。勿上传旧整站包覆盖新版本。
