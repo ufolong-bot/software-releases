@@ -38,3 +38,5 @@
 ## 联系与政策更新
 
 隐私或使用问题可通过 [公开支持入口](https://github.com/ufolong-bot/software-releases/issues) 联系开发者。请勿在公开反馈中附上密码、配对密钥、私人文档或完整诊断文件。本政策发生变化时会更新本页日期。
+
+macOS 桌面版见 [macOS 隐私政策](PRIVACY-MAC.md)。
