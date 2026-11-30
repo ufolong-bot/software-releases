@@ -7,8 +7,8 @@ GH = 'https://github.com/ufolong-bot/software-releases'
 WIN = GH + '/releases/download/epaper-windows-v0.9.0-rc3/'
 MAC = GH + '/releases/download/epaper-macos-v1.0.2/'
 APPLE = 'https://apps.apple.com/cn/app/id6833267692'
-# Set only after verifying the product's official Huawei AppGallery page.
-HUAWEI = None
+# Verified on Huawei's public listing: Synco, developer 郭瑞, 1.3, HarmonyOS 5+.
+HUAWEI = 'https://appgallery.huawei.com/app/detail?id=com.ufolong.synco'
 
 PRODUCTS = {
     'epaper-assistant': {
@@ -22,7 +22,7 @@ PRODUCTS = {
         'name': 'Synco 切分光影节拍器', 'icon': 'synco.png',
         'lead': '用节拍声和同步光影，练习节奏。',
         'description': '为日常练琴与节奏训练提供声音和光影提示，可调整速度、拍数、细分和逐拍重音。',
-        'platforms': [('ios', 'iOS / iPadOS', '1.3 · App Store'), ('android', '安卓', '1.3 · 构建 9'), ('harmony', '鸿蒙', '官方下载' if HUAWEI else None)],
+        'platforms': [('ios', 'iOS / iPadOS', '1.3 · App Store'), ('android', '安卓', '1.3 · 构建 9'), ('harmony', '鸿蒙', '1.3 · 华为应用市场' if HUAWEI else None)],
         'features': [('跟随曲目调整', '调整节拍速度、拍数、细分和逐拍重音，让节奏训练适应正在练习的曲目。'), ('用声音与光影提示节拍', '同步的光影帮助观察节拍与重音；在设置中选择音色、配色和光影样式。'), ('基础节拍离线使用', '首页基础节拍可离线使用。完整设置可通过免费邀请码解锁；各平台资格与恢复方式以应用内说明为准。')],
     },
 }
@@ -80,7 +80,7 @@ def epaper_releases():
 def synco_releases():
     ios = package('iPhone / iPad', '通过 Apple 官方 App Store 安装，版本以所在地区商店显示为准。', '前往 App Store', APPLE)
     android = package('APK 安装包', '官网下载，使用原签名发布包。约 3.2 MB。', '下载安卓 APK', 'downloads/Synco-Android-1.3-release.apk')
-    harmony = release('synco','harmony','鸿蒙','官方应用市场','以官方商店显示为准', package('华为应用市场', '通过华为官方应用页面安装。','前往华为应用市场',HUAWEI)) if HUAWEI else pending('harmony','鸿蒙')
+    harmony = release('synco','harmony','鸿蒙','1.3 · 华为应用市场','HarmonyOS 5 及以上 · 手机、折叠屏与平板', package('华为应用市场', '通过华为官方应用页面安装，版本和设备支持以商店显示为准。','前往华为应用市场',HUAWEI)) if HUAWEI else pending('harmony','鸿蒙')
     return release('synco','ios','iOS / iPadOS','1.3 · App Store','iOS 17.0 / iPadOS 17.0 及以上',ios, '<a href="https://synco.piano.com.cn/synco/privacy.html">iOS 隐私政策</a>') + release('synco','android','安卓','1.3 · 构建 9','Android 8.0 及以上',android, '<a href="android-privacy-1.3.html">安卓隐私政策</a>') + harmony
 
 def product_page(slug):
@@ -107,9 +107,9 @@ def guide_page(slug):
     else:
         sections = '''<section class="section reading" id="ios"><h2>iPhone / iPad 下载安装</h2><ol><li>在<a href="./#ios">iOS 下载区</a>打开官方 App Store 页面。</li><li>核对应用名“Synco · 切分光影节拍器”和开发者“瑞 郭”，点击“获取”。</li><li>安装后从主屏幕打开。需要 iOS / iPadOS 17.0 或以上；版本和地区可用性以商店页面显示为准。</li></ol></section>
 <section class="section reading" id="android"><h2>安卓下载安装</h2><ol><li>在安卓手机浏览器中从<a href="./#android">安卓下载区</a>下载 1.3 APK。</li><li>在浏览器下载列表中打开 APK，按系统提示安装；如被询问，仅允许当前安装来源完成本次安装。</li><li>安装完成后打开 Synco，阅读并选择是否接受隐私说明。不同平台的安装包不能通用。</li></ol></section>
-<section class="section reading" id="harmony"><h2>鸿蒙下载安装</h2><p>鸿蒙版位置已保留，正式下载地址待补充。后续通过华为官方应用页面安装；当前没有提供 HAP 下载。</p></section>
+<section class="section reading" id="harmony"><h2>鸿蒙下载安装</h2><ol><li>在 HarmonyOS 5 或以上的设备中，从<a href="./#harmony">鸿蒙下载区</a>打开华为官方应用页面。</li><li>核对应用名“Synco 切分光影节拍器”和开发者“郭瑞”，在华为应用市场按提示安装。</li><li>安装完成后打开应用。电脑浏览器显示的是应用预览页，请在兼容的鸿蒙设备中完成安装；无需手动安装开发用 HAP。</li></ol></section>
 <section class="section reading"><h2>开始节奏练习</h2><ol><li>打开软件后，轻点上方光影区域开始或暂停。</li><li>通过速度控件调整节拍速度，再选择需要的拍数和细分。</li><li>点击拍点设置或取消重音，观察光影与声音同步提示。</li><li>需要时在设置中调整音色、配色和光影样式；完整设置可通过免费邀请码解锁。</li><li>练习结束后点暂停；后台和锁屏行为以所用平台的当前版本为准。</li></ol></section>
-<section class="section reading"><h2>邀请码与离线使用</h2><p>首页基础节拍无需邀请码即可离线使用。邀请码免费，不要求付费、评分或转发。</p><p>iOS 使用 iCloud 账号恢复资格；安卓使用其应用内的匿名邀请和恢复方式。不同平台的资格不要当作互通；换设备或重装前请阅读当前平台的恢复提示。</p><p>如果遇到问题，请记录设备型号、系统版本和现象，联系 <a href="mailto:guorui@piano.com.cn">guorui@piano.com.cn</a>；不要发送账号密码或验证码。</p></section>'''
+<section class="section reading"><h2>邀请码与离线使用</h2><p>首页基础节拍无需邀请码即可离线使用。邀请码免费，不要求付费、评分或转发。</p><p>iOS 使用 iCloud 账号恢复资格；安卓、鸿蒙使用其应用内的匿名邀请和恢复方式，换机或重装前请保存恢复码。不同平台的资格不要当作互通，请阅读当前平台的恢复提示。</p><p>如果遇到问题，请记录设备型号、系统版本和现象，联系 <a href="mailto:guorui@piano.com.cn">guorui@piano.com.cn</a>；不要发送账号密码或验证码。</p></section>'''
     write(f'{slug}/guide.html',shell(name+'使用与安装',name+'的下载安装方法、首次使用步骤及常用操作。',f'<section class="page-title"><h1>使用与安装</h1><p class="lead">{name}</p><p class="entry-links"><a href="./#downloads">返回版本下载</a><a href="./">查看软件介绍</a></p></section>'+sections,slug,'guide'))
 
 def copyright_page(slug):
