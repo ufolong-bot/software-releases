@@ -13,14 +13,14 @@ VIVO = 'https://h5.appstore.vivo.com.cn/#/details?search_word=synco%20%E5%85%89%
 
 PRODUCTS = {
     'epaper-assistant': {
-        'name': '电子纸助手', 'icon': 'icon.png',
+        'name': '电子纸助手', 'short_name': '电子纸助手', 'icon': 'icon.png',
         'lead': '在电脑上，把电子纸里的 PDF 整理好。',
         'description': '通过 USB 数据线连接 Sony DPT 和富士通 QUADERNO，在电脑上浏览目录、传输 PDF 乐谱、整理书籍与工作文档。',
         'platforms': [('windows', 'Windows', '0.9.0-rc3 · 候选版'), ('mac', 'Mac', '1.0.2 · 预览版'), ('ios', 'iOS', None), ('android', '安卓', None), ('harmony', '鸿蒙', None)],
         'features': [('传输与整理', '上传和下载 PDF，浏览文件夹、搜索当前目录、新建文件夹、重命名和删除。'), ('熟悉的文件操作', 'PDF 支持剪切、复制、粘贴。剪切后文件名变灰；移动时逐层选择目标文件夹，遇同名文件先询问是否覆盖。'), ('预览与打开', '选中 PDF 即可预览，双击在电脑上打开副本。电脑上的编辑不会自动传回电子纸。')],
     },
     'synco': {
-        'name': 'Synco 切分光影节拍器', 'icon': 'synco.png',
+        'name': 'Synco 切分光影节拍器', 'short_name': 'Synco', 'icon': 'synco.png',
         'lead': '用节拍声和同步光影，练习节奏。',
         'description': '为日常练琴与节奏训练提供声音和光影提示，可调整速度、拍数、细分和逐拍重音。',
         'platforms': [('ios', 'iOS / iPadOS', '1.3 · App Store'), ('android', '安卓', '1.3 · 构建 9'), ('harmony', '鸿蒙', '1.3 · 华为应用市场' if HUAWEI else None)],
@@ -87,12 +87,83 @@ def epaper_releases():
     mac += package('ZIP 应用包', '解压后将应用移入 Applications。约 44.6 MB。', '下载 Mac ZIP', MAC+'EPaperAssistant-1.0.2-macOS-arm64.zip', True)
     return release('epaper-assistant','windows','Windows','0.9.0-rc3 · 候选版','x64 · 已在 Windows 11 构建与检查 · 尚未代码签名',win, f'<a href="{GH}/releases/tag/epaper-windows-v0.9.0-rc3">版本说明</a><a href="{WIN}EPaperAssistant-Windows-v0.9.0-rc3-SHA256SUMS.txt">SHA-256 校验</a>', 'Windows 10 和不同 USB 驱动环境仍待验证。') + release('epaper-assistant','mac','Mac','1.0.2 · 预览版','Apple Silicon（arm64）· macOS 26 及以上 · 不适用于 Intel Mac',mac, f'<a href="{GH}/releases/tag/epaper-macos-v1.0.2">版本说明</a><a href="{MAC}EPaperAssistant-macOS-v1.0.2-SHA256SUMS.txt">SHA-256 校验</a>', '临时签名，尚未通过 Apple 公证；其他 Mac 可能受到系统安全检查拦截。请勿关闭系统安全功能。') + ''.join(pending(key,label) for key,label in [('ios','iOS'),('android','安卓'),('harmony','鸿蒙')])
 
-def synco_releases():
-    ios = package('iPhone / iPad', '通过 Apple 官方 App Store 安装，版本以所在地区商店显示为准。', '前往 App Store', APPLE)
-    android = package('APK 安装包', '官网下载，使用原签名发布包。约 3.2 MB。', '下载安卓 APK', 'downloads/Synco-Android-1.3-release.apk')
-    android += package('vivo 应用商店', '通过 vivo 应用商店安装。', '前往 vivo 应用商店', VIVO)
-    harmony = release('synco','harmony','鸿蒙','1.3 · 华为应用市场','HarmonyOS 5 及以上 · 手机、折叠屏与平板', package('华为应用市场', '通过华为官方应用页面安装，版本和设备支持以商店显示为准。','前往华为应用市场',HUAWEI)) if HUAWEI else pending('harmony','鸿蒙')
-    return release('synco','ios','iOS / iPadOS','1.3 · App Store','iOS 17.0 / iPadOS 17.0 及以上',ios, '<a href="https://synco.piano.com.cn/synco/privacy.html">iOS 隐私政策</a>') + release('synco','android','安卓','1.3 · 构建 9','Android 8.0 及以上',android, '<a href="android-privacy-1.3.html">安卓隐私政策</a>') + harmony
+def site_shell(title, description, body, slug=None, active='intro', style=None):
+    prefix = '../' if slug else './'
+    product_bar = ''
+    if slug:
+        product = PRODUCTS[slug]
+        items = [('intro', './', '产品介绍'), ('downloads', 'download.html', '下载'), ('guide', 'guide.html', '使用指南'), ('copyright', 'copyright.html', '版权与许可')]
+        links = ''.join(f'<a href="{url}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>' for key, url, label in items)
+        product_bar = f'''<div class="product-bar"><div class="wrap product-bar-inner">
+  <a class="product-brand" href="./"><img src="{product['icon']}" width="28" height="28" alt="">{product['short_name']}</a>
+  <nav aria-label="{product['short_name']} 产品导航">{links}</nav>
+</div></div>'''
+    top_products = ''.join(
+        f'<a href="{prefix}{key}/"' + (' aria-current="true"' if key == slug else '') + f'>{PRODUCTS[key]["short_name"]}</a>'
+        for key in ('synco', 'epaper-assistant')
+    )
+    main_class = ' document-content' if active in ('guide', 'copyright') else ''
+    page_style = f'<link rel="stylesheet" href="{prefix}assets/{style}">' if style else ''
+    return f'''<!doctype html>
+<html lang="zh-CN" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{escape(description, quote=True)}"><meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>{escape(title)} · piano.com.cn</title><link rel="stylesheet" href="{prefix}assets/site-v1.css">{page_style}</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap site-header-inner">
+  <a class="site-brand" href="{prefix}"><span>piano.com.cn</span><span>软件</span></a>
+  <nav aria-label="软件目录导航">{top_products}</nav>
+</div></header>
+{product_bar}
+<main class="wrap{main_class}" id="main">{body}</main>
+<footer class="site-footer"><div class="wrap site-footer-inner">
+  <a href="{prefix}">piano.com.cn 软件下载</a>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a>
+</div></footer>
+</body></html>'''
+
+def download_action(label, url, target=None, primary=False, external=False):
+    treatment = 'button' if primary else 'button secondary-button'
+    target_attribute = f' data-download-target="{target}"' if target else ''
+    counter = '<span class="download-count" data-download-count hidden></span>' if target else ''
+    arrow = '<span class="icon-arrow icon-external" aria-hidden="true"></span>' if external else ''
+    return f'<div class="download-option"><a class="{treatment}" href="{escape(url, quote=True)}"{target_attribute}>{label}{arrow}</a>{counter}</div>'
+
+
+def download_row(platform, title, details, actions, links=''):
+    return f'''<section class="download-row" id="{platform}" aria-labelledby="{platform}-title">
+  <div class="download-device"><h2 id="{platform}-title">{title}</h2>{details}{links}</div>
+  <div class="download-actions">{actions}</div>
+</section>'''
+
+
+def synco_download_content():
+    apk = download_action('下载 APK', 'downloads/Synco-Android-1.3-release.apk', 'android-apk', primary=True)
+    vivo = download_action('vivo 应用商店', VIVO, 'vivo', external=True)
+    huawei = download_action('华为应用市场', HUAWEI, 'appgallery', external=True) if HUAWEI else '<p class="download-meta">暂未提供</p>'
+    apple = download_action('App Store', APPLE, 'app-store', external=True)
+    return (
+        download_row('android', '安卓', '<p>Android 8.0 及以上</p><p class="download-meta">3.2 MB · 构建 9 · 原发布签名</p>', apk + vivo)
+        + download_row('harmony', '鸿蒙', '<p>HarmonyOS 5 及以上 · 手机、折叠屏和平板</p>', huawei)
+        + download_row('ios', 'iPhone / iPad', '<p>iOS 17.0 或 iPadOS 17.0 及以上</p>', apple)
+    )
+
+def synco_download_page():
+    slug = 'synco'
+    product = PRODUCTS[slug]
+    heading = '下载 Synco'
+    content = f'''<section class="synco-download-cards" id="downloads" aria-labelledby="download-title">
+  <div class="catalog-intro"><h1 id="download-title">{heading}</h1><p>版本 1.3</p></div>
+  <div class="download-platforms">{synco_download_content()}</div>
+  <p class="download-support">
+    <a href="guide.html">安装与兼容性</a>
+    <a href="android-privacy-1.3.html">安卓隐私政策</a>
+    <a href="https://synco.piano.com.cn/synco/privacy.html">iOS 隐私政策</a>
+  </p>
+</section><script src="download-preferences.js" defer></script><script src="download-stats.js" defer></script>'''
+    write(f'{slug}/download.html', site_shell(
+        heading, product['name'] + '的版本、系统要求和下载地址。', content,
+        slug, 'downloads', style='synco-download.css',
+    ))
 
 def product_page(slug):
     p = PRODUCTS[slug]
@@ -110,10 +181,14 @@ def product_page(slug):
     write(f'{slug}/index.html',shell(p['name'],p['description'],content,slug))
 
 def download_page(slug):
+    if slug == 'synco':
+        synco_download_page()
+        return
+
     p=PRODUCTS[slug]
     tabs='<nav class="platform-jump" aria-label="选择平台">'+''.join(f'<a href="#{key}">{label}</a>' for key,label,_ in p['platforms'])+'</nav>'
     content=f'<section class="page-title" id="downloads"><h1>版本下载</h1><p class="lead">{p["name"]}</p><p class="secondary">选择设备平台，下载对应版本。</p>{tabs}</section>'
-    content+=epaper_releases() if slug=='epaper-assistant' else synco_releases()
+    content+=epaper_releases()
     write(f'{slug}/download.html',shell(p['name']+'版本下载',p['name']+'的各平台版本、系统要求与安装包下载。',content,slug,'downloads'))
 
 def guide_page(slug):

@@ -1,0 +1,161 @@
+.synco-download-cards {
+  padding: 48px 0 12px;
+}
+
+.synco-download-cards .catalog-intro {
+  margin-bottom: 26px;
+}
+
+.synco-download-cards .catalog-intro h1 {
+  font-size: clamp(39px, 5.2vw, 68px);
+  margin-bottom: 6px;
+}
+
+.synco-download-cards .catalog-intro p {
+  font-size: 15px;
+}
+
+.download-platforms {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.download-platforms .download-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.download-platforms .download-row:first-child {
+  color: var(--dark-ink);
+  background-color: var(--dark);
+  background-image: radial-gradient(ellipse at 90% 82%, #234679, var(--dark) 75%);
+}
+
+.download-platforms .download-device h2 {
+  margin-bottom: 8px;
+  font-size: clamp(23px, 2.8vw, 32px);
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.download-platforms .download-device p {
+  font-size: 15px;
+}
+
+.download-platforms .download-device .download-meta {
+  font-size: 13px;
+}
+
+.download-platforms .download-row:first-child .download-device p,
+.download-platforms .download-row:first-child .download-count {
+  color: var(--dark-muted);
+}
+
+.download-platforms .download-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: 8px;
+}
+
+.download-platforms .download-option {
+  min-width: 0;
+}
+
+.download-platforms .download-option .button {
+  padding-inline: 9px;
+  text-align: center;
+}
+
+.download-platforms .download-count {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.download-platforms .download-row:first-child .button {
+  background-color: #e9f1ff;
+  color: #153461;
+}
+
+.download-platforms .download-row:first-child .button:hover {
+  background-color: #fff;
+}
+
+.download-platforms .download-row:first-child .secondary-button {
+  background-color: #20385a;
+  color: var(--dark-ink);
+  border-color: #52719d;
+}
+
+.download-platforms .download-row:first-child .secondary-button:hover {
+  background-color: #2b4770;
+}
+
+.synco-download-cards .download-support {
+  margin-top: 12px;
+}
+
+@media (max-width: 940px) {
+  .download-platforms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .download-platforms .download-row:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr);
+    grid-template-rows: auto;
+    align-items: center;
+  }
+}
+
+@media (max-width: 620px) {
+  .synco-download-cards {
+    padding-top: 24px;
+  }
+
+  .synco-download-cards .catalog-intro {
+    margin-bottom: 16px;
+  }
+
+  .download-platforms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .download-platforms .download-row,
+  .download-platforms .download-row:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .download-platforms .download-device h2 {
+    margin-bottom: 4px;
+  }
+
+  .download-platforms .download-device p,
+  .download-platforms .download-device .download-meta {
+    font-size: 13px;
+  }
+
+  .synco-download-cards .download-support {
+    column-gap: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .download-platforms #android .icon-external {
+    display: none;
+  }
+}

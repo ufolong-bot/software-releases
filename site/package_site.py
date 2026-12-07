@@ -12,7 +12,7 @@ if source.resolve() == target.resolve():
     raise SystemExit('Use a new output path to preserve the existing deployment archive.')
 root = Path(__file__).resolve().parent
 overlays = {str(p.relative_to(root)).replace('\\', '/'): p.read_bytes()
-            for p in root.rglob('*') if p.is_file() and p.suffix in {'.html', '.css', '.png', '.webp'}}
+            for p in root.rglob('*') if p.is_file() and p.suffix in {'.html', '.css', '.png', '.webp', '.js'}}
 with ZipFile(source) as old:
     files = {name: old.read(name) for name in old.namelist() if not name.endswith('/')}
 original = dict(files)
