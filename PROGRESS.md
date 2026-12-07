@@ -1,6 +1,13 @@
 # 公共发布进度
 
-更新时间：2026-11-30，Asia/Shanghai。
+更新时间：2026-12-07，Asia/Shanghai。
+
+## 2026-12-07 Synco 下载页按设备推荐
+
+- 源码提交 `f7efaff`，交接分支 `codex/synco-download-stats`。页面模板、设备推荐脚本、计数脚本和所需样式已纳入版本控制。更新路径见 [Synco 下载页维护说明](site/README.md#synco-下载页)。
+- [正式下载页](https://software.piano.com.cn/synco/download.html)于 2026-12-07 20:31:18（Asia/Shanghai）部署至 CloudBase `software-downloads-015`，下载页和样式的边缘缓存已刷新。手机和平板优先显示对应入口，桌面及未识别设备沿用默认顺序。[朋友圈入口](https://software.piano.com.cn/synco/download.html?utm_source=wechat_moments#android)优先定位安卓并记录来源。
+- 上线时通过独立 Chrome 模拟 14 种设备和入口组合，320 至 1440 像素无横向溢出，31 个公网地址与发布包一致。本次同步复核重新生成的页面、整站包的 133 个内部引用、线上页面和资源、四项统计及原签名安卓 1.3 构建 9 的 SHA-256 `bfd61063c8a3aeda7f27991b82755a915654fe543b82e19ffb632c11789c28f2`。
+- 手机实机尚未验收。有设备时可核对手机浏览器、微信入口和商店跳转。统计接口 `/synco/download-stats` 由 CloudBase 单独维护。本机发布包为 `.staging/software-synco-device-recommendations.zip`，后续单独更新下载页时，以核验过的最新整站包为底包，仅覆盖维护说明列出的文件。
 
 - 仓库：ufolong-bot/software-releases，公开，统一保存各软件的下载入口与Release资产。
 - 电子纸助手Windows 0.9.0-rc3：已公开发布epaper-windows-v0.9.0-rc3，单文件EXE/便携ZIP/许可ZIP/校验文件四项资产长度与服务器SHA-256全部一致；未登录的下载检查HTTP200。
