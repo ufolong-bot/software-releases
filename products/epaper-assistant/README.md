@@ -1,6 +1,12 @@
 # 电子纸助手
 
-**电子纸助手是一款在电脑上管理电子纸 PDF 文件的桌面软件，提供 Windows 和 Mac 版本。**
+**电子纸助手用于连接电子纸设备，预览、传输和整理 PDF。电脑版提供 Windows / Mac；手机版提供 iOS 商店入口及安卓测试版。**
+
+- [各平台下载](https://software.piano.com.cn/epaper-assistant/download.html)
+- [iOS 官方 App Store](https://apps.apple.com/us/app/id6840841343)：当前 1.1.1，iOS / iPadOS 16+；中国大陆暂未提供，地区供应以商店为准。
+- [安卓 0.1.1-dev1 测试版](ANDROID-0.1.1-dev1.md)：Android 8.0+，开发签名，尚未完成手机实测。
+
+以下文件管理介绍以电脑版为主。手机端使用局域网或电子纸热点，安装与功能边界见对应下载说明。
 
 如果你平时把乐谱、PDF 电子书或工作资料放在电子纸上，可以用它在电脑的大屏幕上浏览目录、传输文件、分类整理和下载备份。软件通过 USB 数据线与设备通信，无需安装 Python，也不需要在电子纸上安装辅助 APK。
 

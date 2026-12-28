@@ -1,0 +1,181 @@
+--- a/build.py
++++ b/build.py
+@@ -94,6 +94,6 @@
+ {header}{bar}<main id="main" class="wrap">{body}</main>{footer}'''
+         if kind=='download' and product!='synco':
+             for url in re.findall(r'<a class="button[^"]*" href="([^"]+)"',output):
+-                assert url in mapping and targets[mapping[url]][0]==product,url
++                assert (url in mapping and targets[mapping[url]][0]==product) or (product=='epaper-assistant' and url in {'https://apps.apple.com/us/app/id6840841343', 'https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/EPaperAssistant-phone-0.1.1-dev1.apk'}),url
+             output=output.replace('</head>','<script defer src="../stats-v2.js"></script></head>')
+         (root/product/src.name).write_text(output)
+--- a/catalog.js
++++ b/catalog.js
+@@ -14,12 +14,14 @@
+   },
+   {
+     id:"epaper-assistant",name:"电子纸助手",category:"文档管理",color:"#e2efff",
+-    desc:"连接电子纸设备，在电脑上预览、传输和整理 PDF 乐谱与文档。",
+-    tip:"通过 USB 连接 Sony DPT 或富士通 QUADERNO。电脑上打开的是副本，编辑后需手动传回设备。",
+-    tags:"epaper 电子书 索尼",
++    desc:"连接电子纸设备，在电脑或手机上预览、传输和整理 PDF 乐谱与文档。",
++    tip:"电脑版通过 USB 连接；手机版使用同一 Wi-Fi 或设备热点。安卓为未完成手机实测的测试版；iOS 商店供应因地区而异。",
++    tags:"epaper 电子书 索尼 安卓 Android iOS iPhone iPad",
+     builds:[
+       ["Windows","x64 · 0.9.0-rc3 候选版 · 未签名",["下载 EXE",releases+"epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-v0.9.0-rc3.exe"],["便携 ZIP",releases+"epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip"]],
+-      ["macOS","Apple Silicon · macOS 26 及以上 · 1.0.2 预览版 · 临时签名，未公证",["下载 DMG",releases+"epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg"],["应用 ZIP",releases+"epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip"]]
++      ["macOS","Apple Silicon · macOS 26 及以上 · 1.0.2 预览版 · 临时签名，未公证",["下载 DMG",releases+"epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg"],["应用 ZIP",releases+"epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip"]],
++      ["iOS","iOS / iPadOS 16 及以上 · App Store 1.1.1 · 中国大陆暂未提供",["App Store","https://apps.apple.com/us/app/id6840841343"]],
++      ["Android","Android 8.0 及以上 · 0.1.1-dev1 测试版 · 未完成手机实测",["下载测试 APK","https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/EPaperAssistant-phone-0.1.1-dev1.apk"]]
+     ]
+   },
+   {
+--- a/epaper-assistant/copyright.html
++++ b/epaper-assistant/copyright.html
+@@ -10,9 +10,9 @@
+ <nav><a href="../index.html">软件下载</a><button id="guides">使用指南</button><button id="faq">常见问题</button></nav>
+ <div class="tools"><button id="theme" aria-label="切换深浅色"></button><a href="https://piano.com.cn/" target="_blank" rel="noopener">Piano 官网 <span data-icon="external"></span></a></div>
+ </div></header><div class="product-nav wrap"><a href="index.html"><img class="logo" src="../assets/epaper-assistant.png" alt="">电子纸助手</a>
+-        <nav aria-label="电子纸助手 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html">使用指南</a><a href="copyright.html" aria-current="page">版权与许可</a></nav></div><main id="main" class="wrap"><div class="document"><aside><b>本页目录</b><a href="#section-1">软件与公开下载</a><a href="#section-2">第三方组件与许可文件</a><a href="#components">组件版本、源码与许可</a></aside>
++        <nav aria-label="电子纸助手 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html">使用指南</a><a href="copyright.html" aria-current="page">版权与许可</a></nav></div><main id="main" class="wrap"><div class="document"><aside><b>本页目录</b><a href="#section-1">软件与公开下载</a><a href="#section-2">第三方组件与许可文件</a><a href="#mobile">手机平台</a><a href="#components">组件版本、源码与许可</a></aside>
+     <div class="paper"><div class="doc-title"><h1>电子纸助手 版权与许可</h1></div>
+-    <section id="section-1" class="section reading"><h2>软件与公开下载</h2><p>本网站提供电子纸助手的安装包和使用说明。公开下载不表示私有应用源码已经开源。Sony、Digital Paper、QUADERNO 等名称用于说明兼容设备，其商标归相应权利人所有。</p><p>第三方组件的版权和许可证继续适用，公开下载不改变这些组件原有的许可权利。</p></section><section id="section-2" class="section reading"><h2>第三方组件与许可文件</h2><p>Windows 0.9.0-rc3 使用 Qt / PySide6 / Shiboken6、dpt-rp1-py、pySerial、Python 等组件。按对应 LGPL、MIT、BSD、PSF 等许可证分发，完整清单和许可全文见各版本的许可包。</p><ul><li><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-ThirdPartyNotices-v0.9.0-rc3.zip">Windows 0.9.0-rc3 第三方许可 ZIP</a></li><li><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-macOS-v1.0.2-ThirdPartyNotices.zip">Mac 1.0.2 第三方许可 ZIP</a></li><li><a href="#components">组件版本、对应上游源码与许可说明</a></li></ul><p>Mac 的实际依赖清单和许可同时包含在应用 Contents/Resources/licenses 中。不同平台的依赖版本可能不同，请查阅对应发布包。</p></section><section class="section reading" id="components"><h2>组件版本、源码与许可</h2><p>以下版本对应 Windows 0.9.0-rc3；Mac 1.0.2 请参阅上方 Mac 许可包和应用内清单。本说明可直接在本站阅读，上游源码仍由相应项目提供。</p>
++    <section id="section-1" class="section reading"><h2>软件与公开下载</h2><p>本网站提供电子纸助手的安装包和使用说明。公开下载不表示私有应用源码已经开源。Sony、Digital Paper、QUADERNO 等名称用于说明兼容设备，其商标归相应权利人所有。</p><p>第三方组件的版权和许可证继续适用，公开下载不改变这些组件原有的许可权利。</p></section><section id="section-2" class="section reading"><h2>第三方组件与许可文件</h2><p>Windows 0.9.0-rc3 使用 Qt / PySide6 / Shiboken6、dpt-rp1-py、pySerial、Python 等组件。按对应 LGPL、MIT、BSD、PSF 等许可证分发，完整清单和许可全文见各版本的许可包。</p><ul><li><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-ThirdPartyNotices-v0.9.0-rc3.zip">Windows 0.9.0-rc3 第三方许可 ZIP</a></li><li><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-macOS-v1.0.2-ThirdPartyNotices.zip">Mac 1.0.2 第三方许可 ZIP</a></li><li><a href="#components">组件版本、对应上游源码与许可说明</a></li></ul><p>Mac 的实际依赖清单和许可同时包含在应用 Contents/Resources/licenses 中。不同平台的依赖版本可能不同，请查阅对应发布包。</p></section><section class="section reading" id="mobile"><h2>手机平台</h2><p>iOS 通过 Apple 官方商店分发，适用商店展示的许可、供应地区及应用隐私说明。<a href="https://github.com/ufolong-bot/software-releases/blob/main/products/epaper-assistant/PRIVACY-IOS.md">iOS 隐私说明</a>。</p><p>安卓 0.1.1-dev1 为开发签名的公开测试版，使用 Android 系统 API，未打包桌面版 Qt/Python 运行库。协议参考 dpt-rp1-py，MIT 许可随<a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/THIRD_PARTY_ANDROID.txt">安卓第三方说明</a>提供。<a href="https://github.com/ufolong-bot/software-releases/blob/main/products/epaper-assistant/PRIVACY-ANDROID.md">安卓隐私说明</a>。公开安装包不表示应用私有源码开源。</p></section><section class="section reading" id="components"><h2>组件版本、源码与许可</h2><p>以下版本对应 Windows 0.9.0-rc3；Mac 1.0.2 请参阅上方 Mac 许可包和应用内清单。本说明可直接在本站阅读，上游源码仍由相应项目提供。</p>
+ <h3>Qt / PySide6 / Shiboken6 6.12.0</h3><p>Windows 版采用 LGPLv3 选项，动态链接未修改的原版共享库。允许为调试这些库的修改而进行必要的逆向工程。许可全文随第三方许可 ZIP 提供；其中上游附带的商业许可是另一许可选项，不表示使用者必须购买商业许可。</p>
+ <ul><li><a href="https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/">PySide6 / Shiboken6 6.12.0 对应源码</a></li><li><a href="https://download.qt.io/official_releases/qt/6.12/6.12.0/single/">Qt 6.12.0 完整源码</a></li><li><a href="https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/">Qt 6.12.0 分模块源码</a></li><li><a href="https://doc.qt.io/qtforpython-6/licenses.html">Qt for Python 许可说明</a></li></ul>
+ <h3>替换共享库</h3><p>如需使用修改过且接口兼容的 Qt/PySide6 共享库，请使用便携版：先退出程序并备份解压目录，再用兼容构建替换 <code>_internal/PySide6</code>、<code>_internal/shiboken6</code> 中对应 DLL/PYD，保持插件和依赖一致后启动。不要在程序运行时替换。本应用不限制上述用途；单文件版会临时解包运行库，便携版更适合替换和调试。</p>
+--- a/epaper-assistant/download.html
++++ b/epaper-assistant/download.html
+@@ -22,7 +22,13 @@
+ </section><section class="download-row" id="mac" aria-labelledby="mac-title">
+   <div class="download-device"><h2 id="mac-title"><span data-icon="macOS"></span>Mac</h2><p>Apple Silicon · macOS 26 及以上</p><p class="download-meta">1.0.2 预览版 · 临时签名，未公证</p><div class="release-links"><a href="https://github.com/ufolong-bot/software-releases/releases/tag/epaper-macos-v1.0.2">版本说明</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-macOS-v1.0.2-SHA256SUMS.txt">SHA-256</a></div></div>
+   <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg"><span data-icon="down"></span>下载 DMG</a></div><div class="download-option"><a class="button secondary-button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip"><span data-icon="down"></span>应用 ZIP</a></div></div>
+-</section><p class="unavailable-platforms"><span id="ios">iOS</span>、<span id="android">安卓</span>和<span id="harmony">鸿蒙</span>暂未提供。</p></div>
++</section><section class="download-row" id="ios" aria-labelledby="ios-title">
++  <div class="download-device"><h2 id="ios-title"><span data-icon="iOS"></span>iOS / iPadOS</h2><p>iOS / iPadOS 16 及以上 · App Store 1.1.1</p><p class="download-meta">官方商店版 · 中国大陆暂未提供，供应情况以 Apple 商店为准</p><div class="release-links"><a href="guide.html#ios">安装与连接</a></div></div>
++  <div class="download-actions"><div class="download-option"><a class="button" href="https://apps.apple.com/us/app/id6840841343"><span data-icon="external"></span>前往 App Store</a></div></div>
++</section><section class="download-row" id="android" aria-labelledby="android-title">
++  <div class="download-device"><h2 id="android-title"><span data-icon="Android"></span>安卓</h2><p>Android 8.0 及以上 · 0.1.1-dev1 · 约 85 KB</p><p class="download-meta">公开测试版 · 开发签名 · 尚未完成手机或电子纸实测</p><div class="release-links"><a href="https://github.com/ufolong-bot/software-releases/releases/tag/epaper-android-v0.1.1-dev1">版本说明</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/SHA256SUMS.txt">SHA-256</a><a href="guide.html#android">安装方法</a></div></div>
++  <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/EPaperAssistant-phone-0.1.1-dev1.apk"><span data-icon="down"></span>下载测试 APK</a></div></div>
++</section><p class="unavailable-platforms"><span id="harmony">鸿蒙原生版</span>暂未提供。安卓 APK 不适用于纯鸿蒙系统。</p></div>
+     <p class="download-support"><a href="guide.html">安装与兼容性</a></p>
+   </div>
+ </section></main><footer class="wrap"><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></footer>
+--- a/epaper-assistant/guide.html
++++ b/epaper-assistant/guide.html
+@@ -10,9 +10,9 @@
+ <nav><a href="../index.html">软件下载</a><button id="guides">使用指南</button><button id="faq">常见问题</button></nav>
+ <div class="tools"><button id="theme" aria-label="切换深浅色"></button><a href="https://piano.com.cn/" target="_blank" rel="noopener">Piano 官网 <span data-icon="external"></span></a></div>
+ </div></header><div class="product-nav wrap"><a href="index.html"><img class="logo" src="../assets/epaper-assistant.png" alt="">电子纸助手</a>
+-        <nav aria-label="电子纸助手 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html" aria-current="page">使用指南</a><a href="copyright.html">版权与许可</a></nav></div><main id="main" class="wrap"><div class="document"><aside><b>本页目录</b><a href="#windows">Windows 下载安装</a><a href="#mac">Mac 下载安装</a><a href="#connect">第一次连接电子纸</a><a href="#section-4">整理 PDF 文件</a><a href="#compatibility">兼容性与使用范围</a><a href="#section-6">iOS、安卓、鸿蒙</a></aside>
++        <nav aria-label="电子纸助手 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html" aria-current="page">使用指南</a><a href="copyright.html">版权与许可</a></nav></div><main id="main" class="wrap"><div class="document"><aside><b>本页目录</b><a href="#windows">Windows 下载安装</a><a href="#mac">Mac 下载安装</a><a href="#connect">电脑版第一次连接电子纸</a><a href="#section-4">电脑版整理 PDF 文件</a><a href="#compatibility">兼容性与使用范围</a><a href="#ios">iPhone / iPad 下载安装</a><a href="#android">安卓测试版下载安装</a><a href="#harmony">鸿蒙</a></aside>
+     <div class="paper"><div class="doc-title"><h1>电子纸助手 使用指南</h1></div>
+-    <section class="section reading" id="windows"><h2>Windows 下载安装</h2><ol><li>在<a href="download.html#windows">Windows 下载区</a>选择单文件 EXE 或便携 ZIP。</li><li>EXE 下载后直接运行；ZIP 须完整解压，再启动目录中的程序，不要只取出 EXE。</li><li>此版在 Windows 11 检查过，Windows 10 和不同 USB 驱动仍待验证。此版尚未代码签名。若安全软件拦截，请先核对下载来源和 SHA-256；不要关闭系统安全防护。</li></ol></section><section class="section reading" id="mac"><h2>Mac 下载安装</h2><ol><li>先确认使用 Apple Silicon 芯片，且系统为 macOS 26 或以上，再从<a href="download.html#mac">Mac 下载区</a>下载。</li><li>DMG：打开安装包，把“电子纸助手”拖入 Applications。ZIP：解压后把应用移入 Applications。</li><li>从 Applications 启动。当前是临时签名、未公证的预览版；若系统阻止启动，请保留提示并反馈，不要关闭系统安全功能。</li></ol><p>升级时替换应用即可，本机配对资料会保留。</p></section><section class="section reading" id="connect"><h2>第一次连接电子纸</h2><ol><li>使用支持数据传输的 USB 线连接设备，保持设备唤醒。</li><li>软件侧栏只显示实际接入的设备；首次连接时输入电子纸屏幕上的验证码。</li><li>连接成功后浏览目录，上传或下载 PDF。不需要安装 Python，也无需在电子纸上安装辅助 APK。</li></ol></section><section id="section-4" class="section reading"><h2>整理 PDF 文件</h2><dl class="features"><div><dt>上传与下载</dt><dd>上传 PDF 到当前目录，或将设备文件下载到电脑；上传和下载不会自动覆盖同名文件。</dd></div><div><dt>剪切、复制、粘贴</dt><dd>文件右键菜单可操作；Windows 使用 Ctrl+X/C/V，Mac 使用 Command+X/C/V。剪切后文件名变灰，Esc 取消剪切。</dd></div><div><dt>移动与覆盖</dt><dd>点击“移动”后逐层选择目标文件夹。移动或粘贴遇到同名文件先确认是否覆盖，默认取消；出现异常时刷新源和目标目录核对，不重复点击。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 自动预览，双击在电脑上打开副本；电脑上的编辑不会自动回传。</dd></div></dl></section><section class="section reading" id="compatibility"><h2>兼容性与使用范围</h2><p>适配 Sony DPT-RP1、DPT-CP1 和富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接与文件操作实测记录；其他型号主要完成识别和协议适配，不代表已逐款实测。</p><p>剪贴板只用于当前设备内的 PDF；文件夹递归移动/复制、跨设备剪贴板、拖出到文件管理器和自动同步尚未开放。新增覆盖流程仍待各型号实机验收。</p><p>覆盖异常时，核对可能保留的“覆盖备份”文件。避免其他客户端同时改动相同文件。</p><p>SHA-256 清单在各平台下载区。Windows 用 PowerShell 的 Get-FileHash，Mac 用 shasum -a 256 核对下载文件。</p></section><section id="section-6" class="section reading"><h2>iOS、安卓、鸿蒙</h2><p>这三个平台暂未提供公开下载；安装与使用说明会随正式提供的版本补充。</p></section><div class="doc-end"><a href="download.html" class="primary"><span data-icon="down"></span>下载 电子纸助手</a><a href="#main">回到顶部 ↑</a></div></div></div></main><footer class="wrap"><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></footer>
++    <section class="section reading" id="windows"><h2>Windows 下载安装</h2><ol><li>在<a href="download.html#windows">Windows 下载区</a>选择单文件 EXE 或便携 ZIP。</li><li>EXE 下载后直接运行；ZIP 须完整解压，再启动目录中的程序，不要只取出 EXE。</li><li>此版在 Windows 11 检查过，Windows 10 和不同 USB 驱动仍待验证。此版尚未代码签名。若安全软件拦截，请先核对下载来源和 SHA-256；不要关闭系统安全防护。</li></ol></section><section class="section reading" id="mac"><h2>Mac 下载安装</h2><ol><li>先确认使用 Apple Silicon 芯片，且系统为 macOS 26 或以上，再从<a href="download.html#mac">Mac 下载区</a>下载。</li><li>DMG：打开安装包，把“电子纸助手”拖入 Applications。ZIP：解压后把应用移入 Applications。</li><li>从 Applications 启动。当前是临时签名、未公证的预览版；若系统阻止启动，请保留提示并反馈，不要关闭系统安全功能。</li></ol><p>升级时替换应用即可，本机配对资料会保留。</p></section><section class="section reading" id="connect"><h2>电脑版第一次连接电子纸</h2><ol><li>使用支持数据传输的 USB 线连接设备，保持设备唤醒。</li><li>软件侧栏只显示实际接入的设备；首次连接时输入电子纸屏幕上的验证码。</li><li>连接成功后浏览目录，上传或下载 PDF。不需要安装 Python，也无需在电子纸上安装辅助 APK。</li></ol></section><section id="section-4" class="section reading"><h2>电脑版整理 PDF 文件</h2><dl class="features"><div><dt>上传与下载</dt><dd>上传 PDF 到当前目录，或将设备文件下载到电脑；上传和下载不会自动覆盖同名文件。</dd></div><div><dt>剪切、复制、粘贴</dt><dd>文件右键菜单可操作；Windows 使用 Ctrl+X/C/V，Mac 使用 Command+X/C/V。剪切后文件名变灰，Esc 取消剪切。</dd></div><div><dt>移动与覆盖</dt><dd>点击“移动”后逐层选择目标文件夹。移动或粘贴遇到同名文件先确认是否覆盖，默认取消；出现异常时刷新源和目标目录核对，不重复点击。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 自动预览，双击在电脑上打开副本；电脑上的编辑不会自动回传。</dd></div></dl></section><section class="section reading" id="compatibility"><h2>兼容性与使用范围</h2><p>适配 Sony DPT-RP1、DPT-CP1 和富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接与文件操作实测记录；其他型号主要完成识别和协议适配，不代表已逐款实测。</p><p>剪贴板只用于当前设备内的 PDF；文件夹递归移动/复制、跨设备剪贴板、拖出到文件管理器和自动同步尚未开放。新增覆盖流程仍待各型号实机验收。</p><p>覆盖异常时，核对可能保留的“覆盖备份”文件。避免其他客户端同时改动相同文件。</p><p>SHA-256 清单在各平台下载区。Windows 用 PowerShell 的 Get-FileHash，Mac 用 shasum -a 256 核对下载文件。</p></section><section class="section reading" id="ios"><h2>iPhone / iPad 下载安装</h2><ol><li>从<a href="download.html#ios">iOS 下载区</a>进入 Apple 官方 App Store，核对“电子纸助手”。需要 iOS / iPadOS 16 或以上。</li><li>当前美国区提供 1.1.1，中国大陆暂未提供；请以本人 Apple 账户所在地区的商店为准。本网站不提供可直接安装的 IPA。</li><li>让手机与电子纸处于可互通的同一 Wi-Fi，或先加入电子纸热点；按应用中的发现、手动连接或受支持的 NFC 入口连接，再输入电子纸显示的配对码。</li><li>允许应用访问本地网络，再浏览、预览或传输自己的 PDF。手机连接不要求在电子纸上安装辅助 APK。</li></ol><p>商店版与安卓测试版独立更新。本轮本地 iOS 优化尚未完成 Xcode 验证，未包含在本页商店版中。</p></section><section class="section reading" id="android"><h2>安卓测试版下载安装</h2><ol><li>确认系统为 Android 8.0 或以上，从<a href="download.html#android">安卓下载区</a>下载 0.1.1-dev1 测试 APK，可先比对 SHA-256。</li><li>从浏览器下载列表打开安装包，仅在需要时允许本次安装来源；无需关闭系统安全防护。</li><li>在系统 Wi-Fi 设置中手动加入电子纸热点，或让两台设备处于可互通的同一局域网。打开应用后发现设备，必要时输入电子纸地址，再完成屏幕验证码配对。</li><li>先用独立测试 PDF 验证预览、上传及下载。传输不成功或取消后，请刷新检查设备与保存位置，不要重复提交可能已执行的写入。</li></ol><p>当前已完成编译、签名与宿主回归测试，尚未进行 Android 手机、模拟器 UI 或真实配对传输验收。单个 PDF 上限 250 MiB；暂不支持手机 USB 直连或保证自动加入热点。开发签名测试包后续改正式签名时可能需卸载重装，并重新配对，请保留原始 PDF。</p><p>连接和文件保存在本机与用户电子纸之间，不使用开发者文件中转服务器；配对凭据保存在应用私有目录，不应发送给他人。</p></section><section class="section reading" id="harmony"><h2>鸿蒙</h2><p>原生鸿蒙版暂未提供。安卓 APK 不适用于不兼容 Android 应用的纯鸿蒙系统。</p></section><div class="doc-end"><a href="download.html" class="primary"><span data-icon="down"></span>下载 电子纸助手</a><a href="#main">回到顶部 ↑</a></div></div></div></main><footer class="wrap"><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></footer>
+ <dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
+ </body></html>
+ 
+--- a/epaper-assistant/index.html
++++ b/epaper-assistant/index.html
+@@ -1,6 +1,6 @@
+ <!doctype html><html lang="zh-CN" data-type="software"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>电子纸助手 · piano.com.cn</title><meta name="description" content="通过 USB 数据线连接 Sony DPT 和富士通 QUADERNO，在电脑上浏览目录、传输 PDF 乐谱、整理书籍与工作文档。">
++<title>电子纸助手 · piano.com.cn</title><meta name="description" content="在电脑或手机上连接 Sony DPT 和富士通 QUADERNO，浏览目录、传输与预览 PDF 乐谱、书籍和工作文档。">
+ <meta name="page-type" content="software"><meta name="site-kind" content="software">
+ <link rel="icon" href="../assets/logo.svg?v=21"><link rel="stylesheet" href="../style.css?v=21"><link rel="stylesheet" href="../product.css?v=21">
+ <script defer src="../catalog.js"></script><script defer src="../shared.js"></script><script defer src="../product.js"></script>
+@@ -14,15 +14,15 @@
+   <div class="hero-copy">
+     <div class="identity"><img class="logo" src="../assets/epaper-assistant.png" alt=""><span>文档管理</span></div>
+     <h1 id="product-title">电子纸助手</h1>
+-    <p class="hero-description">通过 USB 数据线连接 Sony DPT 和富士通 QUADERNO，在电脑上浏览目录、传输 PDF 乐谱、整理书籍与工作文档。</p>
++    <p class="hero-description">在电脑或手机上连接 Sony DPT 和富士通 QUADERNO，浏览目录、传输与预览 PDF 乐谱、书籍和工作文档。</p>
+     <div class="hero-actions"><a class="button" href="download.html"><span data-icon="down"></span>下载 电子纸助手</a><a class="hero-guide" href="guide.html">使用指南<span data-icon="right"></span></a></div>
+-    <p class="hero-platforms"><span>Windows</span> · <span>Mac</span></p>
++    <p class="hero-platforms"><span>Windows</span> · <span>Mac</span> · <span>iOS</span> · <span>安卓测试版</span></p>
+   </div>
+   <figure class="hero-art"><span class="sticker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h5"/></svg></span><span class="star">✦</span><img src="desktop-screen.webp" width="1360" height="860" alt="电子纸助手的文件目录与 PDF 预览" fetchpriority="high"></figure>
+ </section>
+ <section class="product-features" aria-labelledby="features-title">
+-  <h2 id="features-title">主要功能</h2><dl class="features"><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h5"/></svg>传输与整理</dt><dd>上传和下载 PDF，浏览文件夹、搜索当前目录、新建文件夹、重命名和删除。</dd></div><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h10m4 0h2M9 4v6m7 4v6"/></svg>熟悉的文件操作</dt><dd>PDF 支持剪切、复制、粘贴。剪切后文件名变灰；移动时逐层选择目标文件夹，遇同名文件先询问是否覆盖。</dd></div><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-8Z"/></svg>预览与打开</dt><dd>选中 PDF 即可预览，双击在电脑上打开副本。电脑上的编辑不会自动传回电子纸。</dd></div></dl><p class="compatibility"><a href="guide.html#compatibility">支持的电子纸型号与兼容性</a></p>
+-</section><section class="section reading"><h2>开发初衷</h2><p>用 Sony 官方 Digital Paper App 整理大量 PDF 乐谱和文档时，我希望有更贴近电脑文件管理习惯的操作。电子纸助手让浏览目录、传文件和整理资料可以在同一个界面完成。</p></section></main><footer class="wrap"><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></footer>
++  <h2 id="features-title">电脑版主要功能</h2><dl class="features"><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h5"/></svg>传输与整理</dt><dd>上传和下载 PDF，浏览文件夹、搜索当前目录、新建文件夹、重命名和删除。</dd></div><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h10m4 0h2M9 4v6m7 4v6"/></svg>熟悉的文件操作</dt><dd>PDF 支持剪切、复制、粘贴。剪切后文件名变灰；移动时逐层选择目标文件夹，遇同名文件先询问是否覆盖。</dd></div><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-8Z"/></svg>预览与打开</dt><dd>选中 PDF 即可预览，双击在电脑上打开副本。电脑上的编辑不会自动传回电子纸。</dd></div></dl><p class="compatibility"><a href="guide.html#compatibility">支持的电子纸型号与兼容性</a></p>
++</section><section class="section reading"><h2>手机端</h2><p>iOS 通过官方 App Store 安装；安卓提供 0.1.1-dev1 公开测试版，尚未完成手机实测。手机版通过同一 Wi-Fi 或电子纸热点连接，功能和限制见各平台下载说明。</p></section><section class="section reading"><h2>开发初衷</h2><p>用 Sony 官方 Digital Paper App 整理大量 PDF 乐谱和文档时，我希望有更贴近电脑文件管理习惯的操作。电子纸助手让浏览目录、传文件和整理资料可以在同一个界面完成。</p></section></main><footer class="wrap"><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></footer>
+ <dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
+ </body></html>
+ 
+--- a/source/epaper-assistant/copyright.html
++++ b/source/epaper-assistant/copyright.html
+@@ -13,6 +13,7 @@
+ </div></div>
+ <main class="wrap document-content" id="main"><section class="page-title"><h1>版权与许可</h1><p class="lead">电子纸助手</p></section><section class="section reading"><h2>软件与公开下载</h2><p>本网站提供电子纸助手的安装包和使用说明。公开下载不表示私有应用源码已经开源。Sony、Digital Paper、QUADERNO 等名称用于说明兼容设备，其商标归相应权利人所有。</p><p>第三方组件的版权和许可证继续适用，公开下载不改变这些组件原有的许可权利。</p></section>
+ <section class="section reading"><h2>第三方组件与许可文件</h2><p>Windows 0.9.0-rc3 使用 Qt / PySide6 / Shiboken6、dpt-rp1-py、pySerial、Python 等组件。按对应 LGPL、MIT、BSD、PSF 等许可证分发，完整清单和许可全文见各版本的许可包。</p><ul><li><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-ThirdPartyNotices-v0.9.0-rc3.zip">Windows 0.9.0-rc3 第三方许可 ZIP</a></li><li><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-macOS-v1.0.2-ThirdPartyNotices.zip">Mac 1.0.2 第三方许可 ZIP</a></li><li><a href="#components">组件版本、对应上游源码与许可说明</a></li></ul><p>Mac 的实际依赖清单和许可同时包含在应用 Contents/Resources/licenses 中。不同平台的依赖版本可能不同，请查阅对应发布包。</p></section>
++<section class="section reading" id="mobile"><h2>手机平台</h2><p>iOS 通过 Apple 官方商店分发，适用商店展示的许可、供应地区及应用隐私说明。<a href="https://github.com/ufolong-bot/software-releases/blob/main/products/epaper-assistant/PRIVACY-IOS.md">iOS 隐私说明</a>。</p><p>安卓 0.1.1-dev1 为开发签名的公开测试版，使用 Android 系统 API，未打包桌面版 Qt/Python 运行库。协议参考 dpt-rp1-py，MIT 许可随<a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/THIRD_PARTY_ANDROID.txt">安卓第三方说明</a>提供。<a href="https://github.com/ufolong-bot/software-releases/blob/main/products/epaper-assistant/PRIVACY-ANDROID.md">安卓隐私说明</a>。公开安装包不表示应用私有源码开源。</p></section>
+ <section class="section reading" id="components"><h2>组件版本、源码与许可</h2><p>以下版本对应 Windows 0.9.0-rc3；Mac 1.0.2 请参阅上方 Mac 许可包和应用内清单。本说明可直接在本站阅读，上游源码仍由相应项目提供。</p>
+ <h3>Qt / PySide6 / Shiboken6 6.12.0</h3><p>Windows 版采用 LGPLv3 选项，动态链接未修改的原版共享库。允许为调试这些库的修改而进行必要的逆向工程。许可全文随第三方许可 ZIP 提供；其中上游附带的商业许可是另一许可选项，不表示使用者必须购买商业许可。</p>
+ <ul><li><a href="https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.0-src/">PySide6 / Shiboken6 6.12.0 对应源码</a></li><li><a href="https://download.qt.io/official_releases/qt/6.12/6.12.0/single/">Qt 6.12.0 完整源码</a></li><li><a href="https://download.qt.io/official_releases/qt/6.12/6.12.0/submodules/">Qt 6.12.0 分模块源码</a></li><li><a href="https://doc.qt.io/qtforpython-6/licenses.html">Qt for Python 许可说明</a></li></ul>
+--- a/source/epaper-assistant/download.html
++++ b/source/epaper-assistant/download.html
+@@ -23,7 +23,13 @@
+ </section><section class="download-row" id="mac" aria-labelledby="mac-title">
+   <div class="download-device"><h2 id="mac-title">Mac</h2><p>Apple Silicon · macOS 26 及以上</p><p class="download-meta">1.0.2 预览版 · 临时签名，未公证</p><div class="release-links"><a href="https://github.com/ufolong-bot/software-releases/releases/tag/epaper-macos-v1.0.2">版本说明</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-macOS-v1.0.2-SHA256SUMS.txt">SHA-256</a></div></div>
+   <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg">下载 DMG</a></div><div class="download-option"><a class="button secondary-button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip">应用 ZIP</a></div></div>
+-</section><p class="unavailable-platforms"><span id="ios">iOS</span>、<span id="android">安卓</span>和<span id="harmony">鸿蒙</span>暂未提供。</p></div>
++</section><section class="download-row" id="ios" aria-labelledby="ios-title">
++  <div class="download-device"><h2 id="ios-title">iOS / iPadOS</h2><p>iOS / iPadOS 16 及以上 · App Store 1.1.1</p><p class="download-meta">官方商店版 · 中国大陆暂未提供，供应情况以 Apple 商店为准</p><div class="release-links"><a href="guide.html#ios">安装与连接</a></div></div>
++  <div class="download-actions"><div class="download-option"><a class="button" href="https://apps.apple.com/us/app/id6840841343">前往 App Store</a></div></div>
++</section><section class="download-row" id="android" aria-labelledby="android-title">
++  <div class="download-device"><h2 id="android-title">安卓</h2><p>Android 8.0 及以上 · 0.1.1-dev1 · 约 85 KB</p><p class="download-meta">公开测试版 · 开发签名 · 尚未完成手机或电子纸实测</p><div class="release-links"><a href="https://github.com/ufolong-bot/software-releases/releases/tag/epaper-android-v0.1.1-dev1">版本说明</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/SHA256SUMS.txt">SHA-256</a><a href="guide.html#android">安装方法</a></div></div>
++  <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/epaper-android-v0.1.1-dev1/EPaperAssistant-phone-0.1.1-dev1.apk">下载测试 APK</a></div></div>
++</section><p class="unavailable-platforms"><span id="harmony">鸿蒙原生版</span>暂未提供。安卓 APK 不适用于纯鸿蒙系统。</p></div>
+     <p class="download-support"><a href="guide.html">安装与兼容性</a></p>
+   </div>
+ </section></main>
+--- a/source/epaper-assistant/guide.html
++++ b/source/epaper-assistant/guide.html
+@@ -13,10 +13,12 @@
+ </div></div>
+ <main class="wrap document-content" id="main"><section class="page-title"><h1>使用与安装</h1><p class="lead">电子纸助手</p></section><section class="section reading" id="windows"><h2>Windows 下载安装</h2><ol><li>在<a href="download.html#windows">Windows 下载区</a>选择单文件 EXE 或便携 ZIP。</li><li>EXE 下载后直接运行；ZIP 须完整解压，再启动目录中的程序，不要只取出 EXE。</li><li>此版在 Windows 11 检查过，Windows 10 和不同 USB 驱动仍待验证。此版尚未代码签名。若安全软件拦截，请先核对下载来源和 SHA-256；不要关闭系统安全防护。</li></ol></section>
+ <section class="section reading" id="mac"><h2>Mac 下载安装</h2><ol><li>先确认使用 Apple Silicon 芯片，且系统为 macOS 26 或以上，再从<a href="download.html#mac">Mac 下载区</a>下载。</li><li>DMG：打开安装包，把“电子纸助手”拖入 Applications。ZIP：解压后把应用移入 Applications。</li><li>从 Applications 启动。当前是临时签名、未公证的预览版；若系统阻止启动，请保留提示并反馈，不要关闭系统安全功能。</li></ol><p>升级时替换应用即可，本机配对资料会保留。</p></section>
+-<section class="section reading" id="connect"><h2>第一次连接电子纸</h2><ol><li>使用支持数据传输的 USB 线连接设备，保持设备唤醒。</li><li>软件侧栏只显示实际接入的设备；首次连接时输入电子纸屏幕上的验证码。</li><li>连接成功后浏览目录，上传或下载 PDF。不需要安装 Python，也无需在电子纸上安装辅助 APK。</li></ol></section>
+-<section class="section reading"><h2>整理 PDF 文件</h2><dl class="features"><div><dt>上传与下载</dt><dd>上传 PDF 到当前目录，或将设备文件下载到电脑；上传和下载不会自动覆盖同名文件。</dd></div><div><dt>剪切、复制、粘贴</dt><dd>文件右键菜单可操作；Windows 使用 Ctrl+X/C/V，Mac 使用 Command+X/C/V。剪切后文件名变灰，Esc 取消剪切。</dd></div><div><dt>移动与覆盖</dt><dd>点击“移动”后逐层选择目标文件夹。移动或粘贴遇到同名文件先确认是否覆盖，默认取消；出现异常时刷新源和目标目录核对，不重复点击。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 自动预览，双击在电脑上打开副本；电脑上的编辑不会自动回传。</dd></div></dl></section>
++<section class="section reading" id="connect"><h2>电脑版第一次连接电子纸</h2><ol><li>使用支持数据传输的 USB 线连接设备，保持设备唤醒。</li><li>软件侧栏只显示实际接入的设备；首次连接时输入电子纸屏幕上的验证码。</li><li>连接成功后浏览目录，上传或下载 PDF。不需要安装 Python，也无需在电子纸上安装辅助 APK。</li></ol></section>
++<section class="section reading"><h2>电脑版整理 PDF 文件</h2><dl class="features"><div><dt>上传与下载</dt><dd>上传 PDF 到当前目录，或将设备文件下载到电脑；上传和下载不会自动覆盖同名文件。</dd></div><div><dt>剪切、复制、粘贴</dt><dd>文件右键菜单可操作；Windows 使用 Ctrl+X/C/V，Mac 使用 Command+X/C/V。剪切后文件名变灰，Esc 取消剪切。</dd></div><div><dt>移动与覆盖</dt><dd>点击“移动”后逐层选择目标文件夹。移动或粘贴遇到同名文件先确认是否覆盖，默认取消；出现异常时刷新源和目标目录核对，不重复点击。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 自动预览，双击在电脑上打开副本；电脑上的编辑不会自动回传。</dd></div></dl></section>
+ <section class="section reading" id="compatibility"><h2>兼容性与使用范围</h2><p>适配 Sony DPT-RP1、DPT-CP1 和富士通 QUADERNO A4/A5 系列。Windows 的 RP1、CP1、FMVDP53C 有基本连接与文件操作实测记录；其他型号主要完成识别和协议适配，不代表已逐款实测。</p><p>剪贴板只用于当前设备内的 PDF；文件夹递归移动/复制、跨设备剪贴板、拖出到文件管理器和自动同步尚未开放。新增覆盖流程仍待各型号实机验收。</p><p>覆盖异常时，核对可能保留的“覆盖备份”文件。避免其他客户端同时改动相同文件。</p><p>SHA-256 清单在各平台下载区。Windows 用 PowerShell 的 Get-FileHash，Mac 用 shasum -a 256 核对下载文件。</p></section>
+-<section class="section reading"><h2>iOS、安卓、鸿蒙</h2><p>这三个平台暂未提供公开下载；安装与使用说明会随正式提供的版本补充。</p></section></main>
++<section class="section reading" id="ios"><h2>iPhone / iPad 下载安装</h2><ol><li>从<a href="download.html#ios">iOS 下载区</a>进入 Apple 官方 App Store，核对“电子纸助手”。需要 iOS / iPadOS 16 或以上。</li><li>当前美国区提供 1.1.1，中国大陆暂未提供；请以本人 Apple 账户所在地区的商店为准。本网站不提供可直接安装的 IPA。</li><li>让手机与电子纸处于可互通的同一 Wi-Fi，或先加入电子纸热点；按应用中的发现、手动连接或受支持的 NFC 入口连接，再输入电子纸显示的配对码。</li><li>允许应用访问本地网络，再浏览、预览或传输自己的 PDF。手机连接不要求在电子纸上安装辅助 APK。</li></ol><p>商店版与安卓测试版独立更新。本轮本地 iOS 优化尚未完成 Xcode 验证，未包含在本页商店版中。</p></section>
++<section class="section reading" id="android"><h2>安卓测试版下载安装</h2><ol><li>确认系统为 Android 8.0 或以上，从<a href="download.html#android">安卓下载区</a>下载 0.1.1-dev1 测试 APK，可先比对 SHA-256。</li><li>从浏览器下载列表打开安装包，仅在需要时允许本次安装来源；无需关闭系统安全防护。</li><li>在系统 Wi-Fi 设置中手动加入电子纸热点，或让两台设备处于可互通的同一局域网。打开应用后发现设备，必要时输入电子纸地址，再完成屏幕验证码配对。</li><li>先用独立测试 PDF 验证预览、上传及下载。传输不成功或取消后，请刷新检查设备与保存位置，不要重复提交可能已执行的写入。</li></ol><p>当前已完成编译、签名与宿主回归测试，尚未进行 Android 手机、模拟器 UI 或真实配对传输验收。单个 PDF 上限 250 MiB；暂不支持手机 USB 直连或保证自动加入热点。开发签名测试包后续改正式签名时可能需卸载重装，并重新配对，请保留原始 PDF。</p><p>连接和文件保存在本机与用户电子纸之间，不使用开发者文件中转服务器；配对凭据保存在应用私有目录，不应发送给他人。</p></section>
++<section class="section reading" id="harmony"><h2>鸿蒙</h2><p>原生鸿蒙版暂未提供。安卓 APK 不适用于不兼容 Android 应用的纯鸿蒙系统。</p></section></main>
+ <footer class="site-footer"><div class="wrap site-footer-inner">
+   <a href="../">piano.com.cn 软件下载</a>
+   <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a>
+--- a/source/epaper-assistant/index.html
++++ b/source/epaper-assistant/index.html
+@@ -1,6 +1,6 @@
+ <!doctype html>
+ <html lang="zh-CN" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<meta name="description" content="通过 USB 数据线连接 Sony DPT 和富士通 QUADERNO，在电脑上浏览目录、传输 PDF 乐谱、整理书籍与工作文档。"><meta name="page-type" content="software"><meta name="site-kind" content="software">
++<meta name="description" content="在电脑或手机上连接 Sony DPT 和富士通 QUADERNO，浏览目录、传输与预览 PDF 乐谱、书籍和工作文档。"><meta name="page-type" content="software"><meta name="site-kind" content="software">
+ <title>电子纸助手 · piano.com.cn</title><link rel="stylesheet" href="../assets/site-v1.css"></head><body>
+ <a class="skip" href="#main">跳到正文</a>
+ <header class="site-header"><div class="wrap site-header-inner">
+@@ -15,15 +15,15 @@
+   <div class="hero-copy">
+     <img class="app-icon" src="icon.png" width="52" height="52" alt="">
+     <h1 id="product-title">电子纸助手</h1>
+-    <p class="hero-description">通过 USB 数据线连接 Sony DPT 和富士通 QUADERNO，在电脑上浏览目录、传输 PDF 乐谱、整理书籍与工作文档。</p>
++    <p class="hero-description">在电脑或手机上连接 Sony DPT 和富士通 QUADERNO，浏览目录、传输与预览 PDF 乐谱、书籍和工作文档。</p>
+     <div class="hero-actions"><a class="button" href="download.html">下载 电子纸助手</a><a class="hero-guide" href="guide.html">使用指南<span class="icon-arrow" aria-hidden="true"></span></a></div>
+-    <p class="hero-platforms"><span>Windows</span> · <span>Mac</span></p>
++    <p class="hero-platforms"><span>Windows</span> · <span>Mac</span> · <span>iOS</span> · <span>安卓测试版</span></p>
+   </div>
+   <figure class="hero-art"><img src="desktop-screen.webp" width="1360" height="860" alt="电子纸助手的文件目录与 PDF 预览" fetchpriority="high"></figure>
+ </section>
+ <section class="product-features" aria-labelledby="features-title">
+-  <h2 id="features-title">主要功能</h2><dl class="features"><div><dt>传输与整理</dt><dd>上传和下载 PDF，浏览文件夹、搜索当前目录、新建文件夹、重命名和删除。</dd></div><div><dt>熟悉的文件操作</dt><dd>PDF 支持剪切、复制、粘贴。剪切后文件名变灰；移动时逐层选择目标文件夹，遇同名文件先询问是否覆盖。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 即可预览，双击在电脑上打开副本。电脑上的编辑不会自动传回电子纸。</dd></div></dl><p class="compatibility"><a href="guide.html#compatibility">支持的电子纸型号与兼容性</a></p>
+-</section><section class="section reading"><h2>开发初衷</h2><p>用 Sony 官方 Digital Paper App 整理大量 PDF 乐谱和文档时，我希望有更贴近电脑文件管理习惯的操作。电子纸助手让浏览目录、传文件和整理资料可以在同一个界面完成。</p></section></main>
++  <h2 id="features-title">电脑版主要功能</h2><dl class="features"><div><dt>传输与整理</dt><dd>上传和下载 PDF，浏览文件夹、搜索当前目录、新建文件夹、重命名和删除。</dd></div><div><dt>熟悉的文件操作</dt><dd>PDF 支持剪切、复制、粘贴。剪切后文件名变灰；移动时逐层选择目标文件夹，遇同名文件先询问是否覆盖。</dd></div><div><dt>预览与打开</dt><dd>选中 PDF 即可预览，双击在电脑上打开副本。电脑上的编辑不会自动传回电子纸。</dd></div></dl><p class="compatibility"><a href="guide.html#compatibility">支持的电子纸型号与兼容性</a></p>
++</section><section class="section reading"><h2>手机端</h2><p>iOS 通过官方 App Store 安装；安卓提供 0.1.1-dev1 公开测试版，尚未完成手机实测。手机版通过同一 Wi-Fi 或电子纸热点连接，功能和限制见各平台下载说明。</p></section><section class="section reading"><h2>开发初衷</h2><p>用 Sony 官方 Digital Paper App 整理大量 PDF 乐谱和文档时，我希望有更贴近电脑文件管理习惯的操作。电子纸助手让浏览目录、传文件和整理资料可以在同一个界面完成。</p></section></main>
+ <footer class="site-footer"><div class="wrap site-footer-inner">
+   <a href="../">piano.com.cn 软件下载</a>
+   <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">陕ICP备2026030265号-1</a>
