@@ -1,0 +1,18 @@
+{
+  "version": "1.0.11",
+  "date": "2026-12-28",
+  "platform": "windows",
+  "arch": "x64",
+  "assets": {
+    "portable": {
+      "name": "Huiying-1.0.11-win-x64.zip",
+      "bytes": 42168687,
+      "sha256": "991982781d64797fea18f3f13824ec8c9025fc0a8ad97d7fcebe245e2adffaca"
+    },
+    "source": {
+      "name": "Huiying-1.0.11-source.zip",
+      "bytes": 15816759,
+      "sha256": "54c59ef936fd1f1643085860fc6d0a0e99c299ebc40f0c572c4991104950cca1"
+    }
+  }
+}

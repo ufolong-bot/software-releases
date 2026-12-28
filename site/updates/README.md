@@ -9,3 +9,11 @@ iOS 指向 Apple 已发布商店版；Android 指向独立预发布测试 APK。
 ## 页面回归
 
 设置 PUBLIC_DIR 为完整发布目录，PLAYWRIGHT_PATH 为已安装的 playwright 模块路径，运行 node site/updates/mobile-downloads.test.cjs。测试在隐藏浏览器中以本地文件响应页面，拦截统计写入，检查 320/390/768/1440px 共 20 个页面宽度组合、首页四平台下载和安卓筛选、指南跳转、旧四个统计目标保留。截图写入 OUTPUT_DIR 或系统临时目录，不写入 Git。测试页面布局不代表手机 APK 实机验收。
+
+## 会影 1.0.11（024）
+
+[会影补丁](huiying-1.0.11.patch)基于 023 的可编辑源码，包含模板、生成页、下载目录、统计映射和测试。使用完整源码目录，不在本仓库旧版 site 生成器上运行。对已包含 024 的工作区请跳过。其他产品可能有并行改动，先检查补丁上下文。
+
+1. 在源码工作副本执行 `git apply --check <补丁路径>`，通过后执行 `git apply <补丁路径>`。补丁使用 LF，应在 LF 工作副本应用。
+2. 将 [icon.png](../../products/huiying/icon.png) 同时复制为 assets/huiying.png 和 huiying/icon.png，将 [home.png](../../products/huiying/home.png) 复制为 huiying/home.png。运行 `python -X utf8 build.py` 并核对生成文件，只采用会影相关改动。
+3. 运行 `node tests/backend.cjs`。设置 PUBLIC_DIR 指向完整静态包目录、PLAYWRIGHT_PATH 指向 Playwright 模块，再运行 `node tests/browser.cjs`。验证首页和下载页共用新版计数，旧版仅保留历史数据。下载与对应源码见[会影](../../products/huiying/README.md)。

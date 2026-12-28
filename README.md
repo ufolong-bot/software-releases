@@ -4,6 +4,7 @@
 
 | 软件 | 用途 | Windows | macOS | 使用说明 |
 | --- | --- | --- | --- | --- |
+| 会影 | 图片浏览、相机 RAW 预览与标注 | [1.0.11 便携版](https://software.piano.com.cn/huiying/download.html) | — | [使用说明与源码](products/huiying/README.md) |
 | 电子纸助手 | 在电脑上管理电子纸中的 PDF 乐谱、书籍和文档 | [0.9.0-rc3 下载](https://github.com/ufolong-bot/software-releases/releases/tag/epaper-windows-v0.9.0-rc3) | [1.0.2 预览版下载](https://github.com/ufolong-bot/software-releases/releases/tag/epaper-macos-v1.0.2) | [查看说明](products/epaper-assistant/README.md) |
 
 ## 电子纸助手

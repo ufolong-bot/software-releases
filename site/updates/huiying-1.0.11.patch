@@ -1,0 +1,142 @@
+diff --git a/backend/targets.json b/backend/targets.json
+index 2c71ea4..15725cd 100644
+--- a/backend/targets.json
++++ b/backend/targets.json
+@@ -6,2 +6,3 @@
+   "huiying-win-1_0_10-zip": ["huiying","Windows","1.0.10","ZIP","huiying-windows-v1.0.10/Huiying-1.0.10-win-x64.zip"],
++  "huiying-win-1_0_11-zip": ["huiying","Windows","1.0.11","ZIP","huiying-windows-v1.0.11/Huiying-1.0.11-win-x64.zip"],
+   "duodock-win-1_3_1-zip": ["duodock","Windows","1.3.1","ZIP","duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip"]
+diff --git a/build.py b/build.py
+index 7dbd2df..823259a 100644
+--- a/build.py
++++ b/build.py
+@@ -10,2 +10,4 @@ mapping={'https://github.com/ufolong-bot/software-releases/releases/download/'+v
+ assert len(mapping)==len(targets)
++# Retain historical counts in the backend, but omit withdrawn packages from browser links.
++mapping = {url: key for url, key in mapping.items() if key != 'huiying-win-1_0_10-zip'}
+ (root/'stats-v2.js').write_text('const packageTargets = new Map('+json.dumps(list(mapping.items()))+');\n'+(root/'stats.js').read_text())
+diff --git a/catalog.js b/catalog.js
+index c594070..fd534f9 100644
+--- a/catalog.js
++++ b/catalog.js
+@@ -27,3 +27,3 @@ const apps = [
+   {
+-    id:"huiying",name:"会影",category:"图像处理",color:"#d9f6ea",
++    id:"huiying",name:"会影",category:"图像处理",color:"#e7e9ff",
+     desc:"轻量看图与选片工具，支持相机 RAW 预览、照片对比、裁剪和标注。",
+@@ -31,3 +31,3 @@ const apps = [
+     tags:"huiying 图片 摄影 修图",
+-    builds:[["Windows","x64 · 1.0.10 · 40.2 MB · 未签名",["下载便携 ZIP",releases+"huiying-windows-v1.0.10/Huiying-1.0.10-win-x64.zip"]]]
++    builds:[["Windows","x64 · 1.0.11 · 40.2 MB · 未签名",["下载便携 ZIP",releases+"huiying-windows-v1.0.11/Huiying-1.0.11-win-x64.zip"]]]
+   },
+diff --git a/huiying/copyright.html b/huiying/copyright.html
+index 1271e4d..872684f 100644
+--- a/huiying/copyright.html
++++ b/huiying/copyright.html
+@@ -13,5 +13,5 @@
+         <nav aria-label="会影 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html">使用指南</a><a href="copyright.html" aria-current="page">版权与许可</a></nav></div></div><main id="main" class="wrap"><div class="document"><aside><label class="find"><span data-icon="search"></span><input aria-label="搜索本文" type="search" placeholder="搜索本文"></label><b>本页目录</b><div class="topics"><a href="#section-1">软件与源码</a><a href="#section-2">第三方组件</a></div><p id="noTopic" hidden>未找到相关章节</p></aside>
+-    <div class="paper"><div class="doc-title"><h1>会影 版权与许可</h1><p>会影 Windows 1.0.10</p></div>
++    <div class="paper"><div class="doc-title"><h1>会影 版权与许可</h1><p>会影 Windows 1.0.11</p></div>
+     <section id="section-1" class="reading"><h2>软件与源码</h2><p>会影基于 Ruben Hyldgaard Negendahl 与贡献者开发的 <a href="https://github.com/Ruben2776/PicView">PicView</a> 修改，按 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 第 3 版</a> 分发。修改包括中文界面、看图缓存、画笔、RAW 预览和 Windows 文件关联。</p>
+-<p><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-source.zip">下载 1.0.10 对应源码和构建说明</a>（15.1 MB）。发行页自动生成的 Source code 是下载站仓库快照，应用源码请使用本页链接。</p></section><section id="section-2" class="reading"><h2>第三方组件</h2><p>使用 Avalonia、SkiaSharp、Magick.NET、LibRaw、FFmpeg、dav1d 和 UI Automation 等组件。各组件由其权利人依相应许可证提供。</p><p>便携包内 Licenses 目录包含版权和许可说明。原生插件的源码及构建脚本随对应源码提供，可以自行重新构建并替换。</p></section><div class="doc-end"><a href="download.html" class="primary"><span data-icon="down"></span>下载 会影</a><a href="#main">回到顶部 ↑</a></div></div></div></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
++<p><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-source.zip">下载 1.0.11 对应源码和构建说明</a>（15.1 MB）。发行页自动生成的 Source code 是下载站仓库快照，应用源码请使用本页链接。</p></section><section id="section-2" class="reading"><h2>第三方组件</h2><p>使用 Avalonia、SkiaSharp、Magick.NET、LibRaw、FFmpeg、dav1d 和 UI Automation 等组件。各组件由其权利人依相应许可证提供。</p><p>便携包内 Licenses 目录包含版权和许可说明。原生插件的源码及构建脚本随对应源码提供，可以自行重新构建并替换。</p></section><div class="doc-end"><a href="download.html" class="primary"><span data-icon="down"></span>下载 会影</a><a href="#main">回到顶部 ↑</a></div></div></div></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
+ <dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
+diff --git a/huiying/download.html b/huiying/download.html
+index c4cff72..46288d9 100644
+--- a/huiying/download.html
++++ b/huiying/download.html
+@@ -19,9 +19,9 @@
+ <div class="download-list"><section class="download-row" id="windows" aria-labelledby="windows-title">
+-  <div class="download-device"><h2 id="windows-title"><span data-icon="Windows"></span>Windows x64</h2><p>版本 1.0.10 · 2026-12-28</p><p class="download-meta">ZIP · 40.2 MB · 未签名</p></div>
+-  <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-win-x64.zip"><span data-icon="down"></span>下载 Windows 便携版</a></div></div>
++  <div class="download-device"><h2 id="windows-title"><span data-icon="Windows"></span>Windows x64</h2><p>版本 1.0.11 · 2026-12-28</p><p class="download-meta">ZIP · 40.2 MB · 未签名</p></div>
++  <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-win-x64.zip"><span data-icon="down"></span>下载 Windows 便携版</a></div></div>
+ </section></div>
+-<div class="hy-note"><p>推荐 Windows 11。完整解压后，双击「会影.exe」启动。</p>
++<div class="hy-note"><p>新版采用暮蓝光圈图标，更新了首页插画和深浅色界面。</p><p>推荐 Windows 11。完整解压后，双击「会影.exe」启动。</p>
+ <p>一键关联适用于 Windows 11 22H2 及以上。请保留同目录的 PhotoDefaults.exe。</p></div>
+-<p class="download-support"><a href="guide.html">安装与使用</a><a href="https://github.com/ufolong-bot/software-releases/releases/tag/huiying-windows-v1.0.10">版本记录</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-source.zip">对应源码</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/SHA256SUMS.txt">校验文件</a></p></div>
+-<details class="hy-check"><summary>查看便携包 SHA-256</summary><code>4df5913e72dc561f1b3ee0d77ed374507eb2134cdbae3f9fe82e35b8ab2d46ff</code></details>
++<p class="download-support"><a href="guide.html">安装与使用</a><a href="https://github.com/ufolong-bot/software-releases/releases/tag/huiying-windows-v1.0.11">版本记录</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-source.zip">对应源码</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/SHA256SUMS.txt">校验文件</a></p></div>
++<details class="hy-check"><summary>查看便携包 SHA-256</summary><code>991982781d64797fea18f3f13824ec8c9025fc0a8ad97d7fcebe245e2adffaca</code></details>
+ </section></div></div></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
+diff --git a/huiying/index.html b/huiying/index.html
+index 08b742b..6012acd 100644
+--- a/huiying/index.html
++++ b/huiying/index.html
+@@ -16,3 +16,3 @@
+               <div class="hero-actions"><a class="button" href="download.html"><span data-icon="down"></span>下载 会影</a><a href="guide.html">使用指南<span data-icon="right"></span></a></div>
+-              <p class="hero-platforms"><span>Windows x64</span> · 便携版 1.0.10</p></div>
++              <p class="hero-platforms"><span>Windows x64</span> · 便携版 1.0.11</p></div>
+               <figure class="hero-art"><img src="home.png" width="960" height="680" alt="会影主窗口，支持拖入照片、打开文件和粘贴图片" fetchpriority="high"></figure></section>
+diff --git a/source/huiying/copyright.html b/source/huiying/copyright.html
+index 6434516..151d212 100644
+--- a/source/huiying/copyright.html
++++ b/source/huiying/copyright.html
+@@ -13,5 +13,5 @@
+ </div></div>
+-<main class="wrap document-content" id="main"><section class="page-title"><h1>版权与许可</h1><p class="lead">会影 Windows 1.0.10</p></section>
++<main class="wrap document-content" id="main"><section class="page-title"><h1>版权与许可</h1><p class="lead">会影 Windows 1.0.11</p></section>
+ <section class="reading"><h2>软件与源码</h2><p>会影基于 Ruben Hyldgaard Negendahl 与贡献者开发的 <a href="https://github.com/Ruben2776/PicView">PicView</a> 修改，按 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL 第 3 版</a> 分发。修改包括中文界面、看图缓存、画笔、RAW 预览和 Windows 文件关联。</p>
+-<p><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-source.zip">下载 1.0.10 对应源码和构建说明</a>（15.1 MB）。发行页自动生成的 Source code 是下载站仓库快照，应用源码请使用本页链接。</p></section>
++<p><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-source.zip">下载 1.0.11 对应源码和构建说明</a>（15.1 MB）。发行页自动生成的 Source code 是下载站仓库快照，应用源码请使用本页链接。</p></section>
+ <section class="reading"><h2>第三方组件</h2><p>使用 Avalonia、SkiaSharp、Magick.NET、LibRaw、FFmpeg、dav1d 和 UI Automation 等组件。各组件由其权利人依相应许可证提供。</p><p>便携包内 Licenses 目录包含版权和许可说明。原生插件的源码及构建脚本随对应源码提供，可以自行重新构建并替换。</p></section></main>
+diff --git a/source/huiying/download.html b/source/huiying/download.html
+index 5affc2b..df89343 100644
+--- a/source/huiying/download.html
++++ b/source/huiying/download.html
+@@ -18,9 +18,9 @@
+ <div class="download-list"><section class="download-row" id="windows" aria-labelledby="windows-title">
+-  <div class="download-device"><h2 id="windows-title">Windows x64</h2><p>版本 1.0.10 · 2026-12-28</p><p class="download-meta">ZIP · 40.2 MB · 未签名</p></div>
+-  <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-win-x64.zip">下载 Windows 便携版</a></div></div>
++  <div class="download-device"><h2 id="windows-title">Windows x64</h2><p>版本 1.0.11 · 2026-12-28</p><p class="download-meta">ZIP · 40.2 MB · 未签名</p></div>
++  <div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-win-x64.zip">下载 Windows 便携版</a></div></div>
+ </section></div>
+-<div class="hy-note"><p>推荐 Windows 11。完整解压后，双击「会影.exe」启动。</p>
++<div class="hy-note"><p>新版采用暮蓝光圈图标，更新了首页插画和深浅色界面。</p><p>推荐 Windows 11。完整解压后，双击「会影.exe」启动。</p>
+ <p>一键关联适用于 Windows 11 22H2 及以上。请保留同目录的 PhotoDefaults.exe。</p></div>
+-<p class="download-support"><a href="guide.html">安装与使用</a><a href="https://github.com/ufolong-bot/software-releases/releases/tag/huiying-windows-v1.0.10">版本记录</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-source.zip">对应源码</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/SHA256SUMS.txt">校验文件</a></p></div>
+-<details class="hy-check"><summary>查看便携包 SHA-256</summary><code>4df5913e72dc561f1b3ee0d77ed374507eb2134cdbae3f9fe82e35b8ab2d46ff</code></details>
++<p class="download-support"><a href="guide.html">安装与使用</a><a href="https://github.com/ufolong-bot/software-releases/releases/tag/huiying-windows-v1.0.11">版本记录</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-source.zip">对应源码</a><a href="https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/SHA256SUMS.txt">校验文件</a></p></div>
++<details class="hy-check"><summary>查看便携包 SHA-256</summary><code>991982781d64797fea18f3f13824ec8c9025fc0a8ad97d7fcebe245e2adffaca</code></details>
+ </section></main>
+diff --git a/source/huiying/index.html b/source/huiying/index.html
+index 500d482..d60994a 100644
+--- a/source/huiying/index.html
++++ b/source/huiying/index.html
+@@ -19,3 +19,3 @@
+     <div class="hero-actions"><a class="button" href="download.html">下载 会影</a><a class="hero-guide" href="guide.html">使用指南<span class="icon-arrow" aria-hidden="true"></span></a></div>
+-    <p class="hero-platforms"><span>Windows x64</span> · 便携版 1.0.10</p>
++    <p class="hero-platforms"><span>Windows x64</span> · 便携版 1.0.11</p>
+   </div>
+diff --git a/stats-v2.js b/stats-v2.js
+index eb7435e..d9c3062 100644
+--- a/stats-v2.js
++++ b/stats-v2.js
+@@ -1,2 +1,2 @@
+-const packageTargets = new Map([["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-v0.9.0-rc3.exe", "epaper-win-0_9_0-rc3-exe"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip", "epaper-win-0_9_0-rc3-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg", "epaper-mac-1_0_2-dmg"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip", "epaper-mac-1_0_2-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.10/Huiying-1.0.10-win-x64.zip", "huiying-win-1_0_10-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip", "duodock-win-1_3_1-zip"]]);
++const packageTargets = new Map([["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-v0.9.0-rc3.exe", "epaper-win-0_9_0-rc3-exe"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip", "epaper-win-0_9_0-rc3-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg", "epaper-mac-1_0_2-dmg"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip", "epaper-mac-1_0_2-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.11/Huiying-1.0.11-win-x64.zip", "huiying-win-1_0_11-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip", "duodock-win-1_3_1-zip"]]);
+ function downloadLink([title,url,target]){
+diff --git a/tests/backend.cjs b/tests/backend.cjs
+index 1f7b3e2..bacee8a 100644
+--- a/tests/backend.cjs
++++ b/tests/backend.cjs
+@@ -17,3 +17,3 @@ if(require.main===module)(async()=>{
+  const get=async()=>JSON.parse((await call()).body);
+- assert.equal((await get()).releases.length,4);
++ assert.equal((await get()).releases.length,5);
+  assert.equal((await post('unknown')).statusCode,400);
+@@ -29,3 +29,3 @@ if(require.main===module)(async()=>{
+  const data=await get();
+- assert.deepEqual(data.releases.map(x=>x.count),[3,7,5,6]);
++ assert.deepEqual(data.releases.map(x=>x.count),[3,7,5,6,7]);
+  assert.equal(data.counts['app-store'],26);
+diff --git a/tests/browser.cjs b/tests/browser.cjs
+index e3242b4..f759c6e 100644
+--- a/tests/browser.cjs
++++ b/tests/browser.cjs
+@@ -25,3 +25,3 @@ await p.clock.setFixedTime(new Date());
+ for(const product of ['epaper-assistant','huiying','duodock']){
+- const keys=Object.keys(targets).filter(k=>targets[k][0]===product);
++ const keys=Object.keys(targets).filter(k=>targets[k][0]===product && k!=='huiying-win-1_0_10-zip');
+  for(const [i,url] of ['/','/'+product+'/download.html','/'].entries()){
