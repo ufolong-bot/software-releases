@@ -1,5 +1,7 @@
 # 电子纸助手
 
+[使用与反馈](SUPPORT.md)
+
 **电子纸助手用于连接电子纸设备，预览、传输和整理 PDF。电脑版提供 Windows / Mac；手机版提供 iOS 商店入口及安卓测试版。**
 
 - [各平台下载](https://software.piano.com.cn/epaper-assistant/download.html)
