@@ -1,6 +1,6 @@
 # 公共发布进度
 
-更新时间：2026-11-30，Asia/Shanghai。
+更新时间：2026-12-28，Asia/Shanghai。
 
 - 仓库：ufolong-bot/software-releases，公开，统一保存各软件的下载入口与Release资产。
 - 电子纸助手Windows 0.9.0-rc3：已公开发布epaper-windows-v0.9.0-rc3，单文件EXE/便携ZIP/许可ZIP/校验文件四项资产长度与服务器SHA-256全部一致；未登录的下载检查HTTP200。
@@ -144,3 +144,13 @@
 - 预审：OpenCodeReview preview/rule 的首轮 6 项均为扩展名排除，已逐项补查含 10 文件网站补丁与二进制来源；code-review Standards/Spec 初审各 0 问题。新增持久化页面回归及增量应用说明一并纳入最终双审，最终结果和发布后网络验证后补。
 
 - 推送前发现远端并行新增 Mac 隐私政策和使用反馈页；已合并并逐字保留。原本地未推送的 Synco vivo 入口历史也保留，最终推送范围因此为 10 文件，新增检查旧生成器的两行 vivo 配置及生成 HTML；不使用旧生成器部署线上。README 冲突合并为保留反馈入口和新增手机说明。补丁采用无上下文格式，按增量说明使用 --unidiff-zero 并先核对基线，避免补丁文本自身的空白检查误报。
+
+
+### 2026-12-28 11:15（Asia/Shanghai）移动下载已上线
+
+- 公开源码与并行记录合并后已推送 f9f6d5a，远端 SHA 核对一致。Android 独立预发布 https://github.com/ufolong-bot/software-releases/releases/tag/epaper-android-v0.1.1-dev1 已公开，维持 prerelease，不替换其他软件/平台的 latest；APK、SHA256SUMS.txt、THIRD_PARTY_ANDROID.txt 三项服务器摘要及大小一致，另经匿名直链完整下载比对通过。匿名 Release API 本次受 GitHub 限流，未将其当作通过；资产直链下载未受影响。
+- 原 software-downloads 服务更新为 022，部署时间 2026-12-28 11:12:14，构建成功；仅更新本轮 5 项前端文件，原 50 项保留。EdgeOne 六个目标的缓存清理任务 3z56635xnopz 返回 SUCCESS。之后官网 55 文件及 5 目录别名共 60 项与发布包逐字一致，390px 正式页面首页四平台与独立下载入口检查通过，原桌面四个计数目标保留，JavaScript 错误及测试 POST 均为 0。浏览器自身已有缓存可能需刷新，未移动用户窗口。
+- 下载入口 https://software.piano.com.cn/epaper-assistant/download.html ：iOS 跳转已发布的 Apple 美国区 1.1.1（最低 iOS 16），注明中国大陆暂未提供；Android 为 0.1.1-dev1 开发签名公开测试版，未宣称手机/设备验收或正式版。本轮没有提交或更新任何 iOS 商店构建。
+- 最终双审覆盖相对远端 62353a2 的全部待推送历史和工作区共 10 文件，含原未推送的 vivo 变更；OpenCodeReview range 与 workspace preview/rule 均执行，代码 2/2 加 HTML 及其余 CLI 排除文档/补丁逐项补查，Standards/Spec 最终各 0 未解决。修复合并时 README 入口冲突及补丁空白格式，重验最终候选。18 个 HTML / 392 个站内引用、20 页面/宽度与交互、生成/语法/CRC/摘要检查均通过；APK 真实安装、Android 手机与电子纸实测仍未做。
+- 本机 D:/Codex/软件下载 仅同步经过审查的 10 个源文件并追加本轮记录，其余未提交工作未动、未自动入库。最新部署包 .staging/mobile-20261228/site.zip；公网逐项报告 live-verification.json、页面截图 live-390.png，回退基线 .staging/blue-20261228/site.zip。公开交接 site/updates/README.md；不要用旧 site/ 生成器覆盖四软件新版站。
+- 下一步：安卓先完成真实配对/传输/取消/前后台和预览验收，再考虑正式签名与版本；iOS 地区供应仍以 Apple 商店为准。后续只在最新生产包上叠加，保留其他软件和平台入口。
