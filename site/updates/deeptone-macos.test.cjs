@@ -37,7 +37,7 @@ async function run() {
         const paths = local && system === 'mac' ? pages : pages.slice(0,6);
         for (const route of paths) {
           const resp = await page.goto(origin+route);
-          assert(resp.ok(),route);
+          assert(resp && resp.ok(),route);
           const state = await page.evaluate(async () => {
             await document.fonts.ready;
             const imgs = [...document.images];
@@ -58,6 +58,10 @@ async function run() {
             await page.keyboard.press('Escape');
             await page.locator('#filters button').filter({hasText:'macOS'}).click();
             assert(await page.locator('[data-app="deeptone"]').isVisible());
+          }
+          if (route === '/deeptone/index.html') {
+            const link = page.locator('details[open] .read-full').first();
+            assert.equal(await link.getAttribute('href'), 'guide.html');
           }
           if (route === '/deeptone/download.html') {
             assert.equal(await page.locator('.download-row').first().getAttribute('id'),system);
