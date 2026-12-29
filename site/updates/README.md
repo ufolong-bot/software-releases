@@ -17,3 +17,7 @@ iOS 指向 Apple 已发布商店版；Android 指向独立预发布测试 APK。
 1. 在源码工作副本执行 `git apply --check <补丁路径>`，通过后执行 `git apply <补丁路径>`。补丁使用 LF，应在 LF 工作副本应用。
 2. 将 [icon.png](../../products/huiying/icon.png) 同时复制为 assets/huiying.png 和 huiying/icon.png，将 [home.png](../../products/huiying/home.png) 复制为 huiying/home.png。运行 `python -X utf8 build.py` 并核对生成文件，只采用会影相关改动。
 3. 运行 `node tests/backend.cjs`。设置 PUBLIC_DIR 指向完整静态包目录、PLAYWRIGHT_PATH 指向 Playwright 模块，再运行 `node tests/browser.cjs`。验证首页和下载页共用新版计数，旧版仅保留历史数据。下载与对应源码见[会影](../../products/huiying/README.md)。
+
+## 会影 1.0.12 白边版（026）
+
+[下载更新补丁](huiying-1.0.12.patch)合并 025 的外观与 026 的下载更新，基于 024 对应的可编辑工作副本，按 024 的步骤检查和测试。按上节第 2 步复制本仓库新版白边图标和首页截图。后端 targets.json 新增 1.0.12 并保留历史计数，前端仅展示最新便携包。从 025 部署到 026 时只更新 catalog.js、stats-v2.js 和会影的首页、下载页、版权页。
