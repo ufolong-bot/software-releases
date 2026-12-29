@@ -11,7 +11,10 @@ assert.equal(mac.hosting, new URL(origin).host);
 const directory = new URL('./', mac.assets.app.url);
 assert.equal(directory.origin, origin);
 assert(directory.pathname.startsWith('/deeptone/downloads/'));
-for (const asset of Object.values(mac.assets)) {
+assert.equal(win.hosting, new URL(origin).host);
+const assets = [...Object.values(mac.assets), ...Object.values(win.assets)];
+assert.equal(new Set(assets.map(a => a.url)).size, assets.length);
+for (const asset of assets) {
   assert.equal(asset.url, new URL(asset.name, directory).href);
 }
 const local = process.env.PUBLIC_DIR;
@@ -79,6 +82,7 @@ async function run() {
             }
             assert.equal(await page.locator('#windows .download-option a').getAttribute('data-download-target'),'deeptone-win-2026_12_29-preview-zip');
             for (const m of [mac,win]) assert.equal(await page.locator('a[href="'+m.assets.checksums.url+'"]').count(),1);
+            assert.equal(await page.locator('a[href="'+win.assets.portable.mirror+'"]').count(),1);
             const text = await page.locator('#mac').innerText();
             for (const s of ['14.5','DMG','Apple Silicon','未公证',(mac.assets.app.bytes/1e6).toFixed(1)+' MB']) assert(text.includes(s),s);
             if (process.env.OUTPUT_DIR) await page.screenshot({path:path.join(process.env.OUTPUT_DIR,system+'-'+width+'.png'),fullPage:true});

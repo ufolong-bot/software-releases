@@ -38,4 +38,8 @@ iOS 指向 Apple 已发布商店版；Android 指向独立预发布测试 APK。
 2. 从本仓库运行 `node site/updates/deeptone-macos.test.cjs`。设置 PUBLIC_DIR 为完整静态目录的绝对路径。可用 PLAYWRIGHT_PATH 指定已安装的 Playwright，CHROME_PATH 指定 Chrome，OUTPUT_DIR 指定已有的截图目录。
 3. [页面回归](deeptone-macos.test.cjs)检查五个产品页面、平台排序、快捷下载、Mac 指南和两端校验入口。线上只读复查时移除 PUBLIC_DIR 并设置 CHECK_LIVE=1。测试拦截统计请求，安装包仍需单独核对摘要。
 
-本次 Mac DMG 与校验文件经授权改为官网直下，对应目录为 `deeptone/downloads/2026.12.29-preview-V02B/`。公开清单中的 tag 用作版本标识。重建或切换整站时，按清单核对并保留这两份文件，勿只应用文字补丁。安装包与校验文件不进入 Git。Windows 继续使用原 GitHub 下载地址。
+本次 Mac DMG 与校验文件经授权改为官网直下，对应目录为 `deeptone/downloads/2026.12.29-preview-V02B/`。公开清单中的 tag 用作版本标识。重建或切换整站时，按清单核对并保留这两份文件，勿只应用文字补丁。安装包与校验文件不进入 Git。Windows 直下改动见下节。
+
+## 叮咚修图 Windows 官网直下
+
+在上述 Mac 增量已应用的 70 项目录上使用 [Windows 补丁](deeptone-windows-direct.patch)，按相同方式以 LF 重放。先按 [Windows 清单](../../products/deeptone/release.json) 上传 ZIP 和 SHA256SUMS-V02B.txt，匿名下载并核对摘要后再更新 stats-v2.js、catalog.js 和 deeptone/download.html。保留原 GitHub 镜像、统计键与 Mac 文件。整站重建需同时保留两端共四个下载文件，合计 72 项。用上节的页面回归同时验证两端。
