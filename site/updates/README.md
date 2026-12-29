@@ -25,3 +25,7 @@ iOS 指向 Apple 已发布商店版；Android 指向独立预发布测试 APK。
 ## 会影 1.0.18
 
 [下载补丁](huiying-1.0.18.patch)基于 026，沿用上一版图标。按 024 的方法在 LF 工作副本检查补丁并测试。更新统计目标时保留原始计数，再更新 catalog.js、stats-v2.js 和会影的介绍、下载及版权页。前端只关联 1.0.18 便携包。
+
+## 叮咚修图 Windows 便携预览版
+
+[站点增量](deeptone-preview.patch)基于 027 的静态文件及当时的 backend/targets.json，文本统一为 LF 并保留末尾换行。先执行 git apply --check --unidiff-zero，确认后用 git apply --unidiff-zero 应用。另从官网保存 [图标](https://software.piano.com.cn/assets/deeptone.png) 和 [界面图](https://software.piano.com.cn/deeptone/home.png) 到同名路径。backend/targets.json 仅供计数服务使用，不放入静态站。保留多开助手 Mac 入口和会影 1.0.18。

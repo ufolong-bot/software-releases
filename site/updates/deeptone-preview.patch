@@ -1,0 +1,132 @@
+--- a/catalog.js
++++ b/catalog.js
+@@ -34,0 +35,7 @@
++    id:"deeptone",name:"叮咚修图",category:"图像处理",color:"#def7fc",
++    desc:"本地人像精修，支持一键追色、批量处理和 RAW 显影。",
++    tip:"完整解压后运行 DeepTone.exe。可选择轻度、标准或加强精修。",
++    tags:"DeepTone dingdong 摄影 人像 佳能 索尼 ARW CR2 CR3 JPG 降噪 调色",
++    builds:[["Windows","Windows 10 / 11 x64 · 2026.12.29 预览版 · 183.5 MB · 未签名",["下载便携 ZIP",releases+"deeptone-windows-v2026.12.29-preview/DeepTone-2026.12.29-preview-win-x64.zip"]]]
++  },
++  {
+--- a/index.html
++++ b/index.html
+@@ -6,2 +6,2 @@
+-<meta name="description" content="浏览和下载 Synco 切分光影节拍器、电子纸助手、会影与多开助手，查看系统要求、版本说明和使用指南。">
+-<link rel="icon" href="assets/piano.svg"><link rel="stylesheet" href="studio.css">
++<meta name="description" content="浏览和下载 Synco 切分光影节拍器、电子纸助手、会影、叮咚修图与多开助手，查看系统要求、版本说明和使用指南。">
++<link rel="icon" href="assets/piano.svg"><link rel="stylesheet" href="studio.css?v=dingdong1">
+@@ -9 +9 @@
+-<script defer src="catalog.js"></script><script defer src="stats-v2.js"></script><script defer src="shell.js"></script><script defer src="library.js"></script>
++<script defer src="catalog.js?v=dingdong1"></script><script defer src="stats-v2.js?v=dingdong1"></script><script defer src="shell.js"></script><script defer src="library.js?v=dingdong1"></script>
+@@ -27 +27 @@
+-<noscript><a href="synco/">Synco</a> · <a href="epaper-assistant/">电子纸助手</a> · <a href="huiying/">会影</a> · <a href="duodock/">多开助手</a></noscript>
++<noscript><a href="synco/">Synco</a> · <a href="epaper-assistant/">电子纸助手</a> · <a href="huiying/">会影</a> · <a href="deeptone/">叮咚修图</a> · <a href="duodock/">多开助手</a></noscript>
+--- a/stats-v2.js
++++ b/stats-v2.js
+@@ -1 +1 @@
+-const packageTargets = new Map([["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-v0.9.0-rc3.exe", "epaper-win-0_9_0-rc3-exe"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip", "epaper-win-0_9_0-rc3-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg", "epaper-mac-1_0_2-dmg"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip", "epaper-mac-1_0_2-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.18/Huiying-1.0.18-win-x64.zip", "huiying-win-1_0_18-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip", "duodock-win-1_3_1-zip"]]);
++const packageTargets = new Map([["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-v0.9.0-rc3.exe", "epaper-win-0_9_0-rc3-exe"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-windows-v0.9.0-rc3/EPaperAssistant-Windows-x64-portable-v0.9.0-rc3.zip", "epaper-win-0_9_0-rc3-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.dmg", "epaper-mac-1_0_2-dmg"], ["https://github.com/ufolong-bot/software-releases/releases/download/epaper-macos-v1.0.2/EPaperAssistant-1.0.2-macOS-arm64.zip", "epaper-mac-1_0_2-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.18/Huiying-1.0.18-win-x64.zip", "huiying-win-1_0_18-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip", "duodock-win-1_3_1-zip"], ["https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/DeepTone-2026.12.29-preview-win-x64.zip", "deeptone-win-2026_12_29-preview-zip"]]);
+--- a/library.js
++++ b/library.js
+@@ -6,0 +7 @@
++ 'deeptone':['叮咚修图','一键精修人像，跟随参考图调整色调，批量导出整组照片。','home.png'],
+--- a/studio.css
++++ b/studio.css
+@@ -69 +69 @@
+-[data-app=huiying]{--wash:#8dccfa}
++[data-app=deeptone]{--wash:#80dbe0}[data-app=deeptone] .cover img{width:155%;left:9%;top:21%}[data-app=huiying]{--wash:#8dccfa}
+--- /dev/null
++++ b/deeptone/copyright.html
+@@ -0,0 +1,17 @@
++<!doctype html><html lang="zh-CN" data-type="software"><head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>版权与许可 · 叮咚修图</title>
++<meta name="page-type" content="software"><meta name="site-kind" content="software">
++<link rel="icon" href="../assets/piano.svg"><link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="../pages.css">
++<script defer src="../catalog.js"></script><script defer src="../shell.js"></script><script defer src="../pages.js"></script>
++</head><body data-product="deeptone" class="page-copyright"><a href="#main" class="skip">跳到正文</a>
++<header><div class="wrap bar">
++<a class="brand" href="../index.html"><img src="../assets/piano.svg" width="39" alt="">Piano</a>
++<nav id="global" aria-label="网站导航"><a href="../index.html">软件中心</a><button id="versions">版本下载</button><button id="guides">使用指南</button><button id="faq">常见问题</button></nav>
++<div class="tools"><button id="theme" aria-label="切换深浅色"></button><a href="https://piano.com.cn/" target="_blank" rel="noopener">Piano 官网 <span data-icon="external"></span></a><button id="toggle" aria-label="网站菜单" aria-expanded="false" aria-controls="global" data-icon="list"></button></div>
++</div></header><div class="sub"><div class="product-nav wrap"><button id="switch" aria-label="切换软件，当前为叮咚修图"><img class="logo" src="../assets/deeptone.png" alt="">叮咚修图<span data-icon="right"></span></button>
++        <nav aria-label="叮咚修图 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html">使用指南</a><a href="copyright.html" aria-current="page">版权与许可</a></nav></div></div><main id="main" class="wrap"><div class="document"><aside><label class="find"><span data-icon="search"></span><input aria-label="搜索本文" type="search" placeholder="搜索本文"></label><b>本页目录</b><div class="topics"><a href="#section-1">软件与图标</a><a href="#section-2">第三方组件</a><a href="#section-3">照片与隐私</a></div><p id="noTopic" hidden>未找到相关章节</p></aside>
++    <div class="paper"><div class="doc-title"><h1>叮咚修图 版权与许可</h1></div>
++    <section id="section-1" class="reading"><h2>软件与图标</h2><p>本页提供叮咚修图 Windows 便携预览版。软件与图标的权利归相应权利人所有。</p></section><section id="section-2" class="reading"><h2>第三方组件</h2><p>第三方依赖和模型遵循各自许可。解压后的 Licenses 目录包含第三方许可、模型说明和 LibRaw 对应源码。</p></section><section id="section-3" class="reading"><h2>照片与隐私</h2><p>精修与追色在电脑本地运行。官网仅统计下载按钮的点击次数和来源，不代表实际安装量。请使用有权处理的照片，导出前核对结果，并保留原片。</p></section><div class="doc-end"><a href="download.html" class="primary"><span data-icon="down"></span>下载 叮咚修图</a><a href="#main">回到顶部 ↑</a></div></div></div></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
++<dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
++</body></html>
+--- /dev/null
++++ b/deeptone/download.html
+@@ -0,0 +1,21 @@
++<!doctype html><html lang="zh-CN" data-type="software"><head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>下载 Windows 便携版 · 叮咚修图</title>
++<meta name="page-type" content="software"><meta name="site-kind" content="software">
++<link rel="icon" href="../assets/piano.svg"><link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="../pages.css">
++<script defer src="../catalog.js"></script><script defer src="../shell.js"></script><script defer src="../pages.js"></script>
++<script defer src="../stats-v2.js"></script></head><body data-product="deeptone" class="page-download"><a href="#main" class="skip">跳到正文</a>
++<header><div class="wrap bar">
++<a class="brand" href="../index.html"><img src="../assets/piano.svg" width="39" alt="">Piano</a>
++<nav id="global" aria-label="网站导航"><a href="../index.html">软件中心</a><button id="versions">版本下载</button><button id="guides">使用指南</button><button id="faq">常见问题</button></nav>
++<div class="tools"><button id="theme" aria-label="切换深浅色"></button><a href="https://piano.com.cn/" target="_blank" rel="noopener">Piano 官网 <span data-icon="external"></span></a><button id="toggle" aria-label="网站菜单" aria-expanded="false" aria-controls="global" data-icon="list"></button></div>
++</div></header><div class="sub"><div class="product-nav wrap"><button id="switch" aria-label="切换软件，当前为叮咚修图"><img class="logo" src="../assets/deeptone.png" alt="">叮咚修图<span data-icon="right"></span></button>
++        <nav aria-label="叮咚修图 产品导航"><a href="index.html">产品介绍</a><a href="download.html" aria-current="page">下载</a><a href="guide.html">使用指南</a><a href="copyright.html">版权与许可</a></nav></div></div><main id="main" class="wrap"><div class="get"><div class="download-intro"><div class="download-heading"><img src="../assets/deeptone.png" class="app-icon" width="52" height="52" alt=""><div class="download-identity"><h1 id="download-title">下载 叮咚修图</h1><p>本地人像精修与参考图追色</p></div></div><div id="device"></div><div id="jump"></div>
++            <a href="guide.html">打开安装指南 <span data-icon="right"></span></a></div>
++            <div class="packages"><section class="download-sheet"><div class="download-panel">
++<div class="download-list"><section class="download-row" id="windows"><div class="download-device"><h2 id="windows-title"><span data-icon="Windows"></span>Windows x64</h2><p>2026.12.29 · 预览版</p><p class="download-meta">ZIP · 183.5 MB · 未签名</p></div>
++<div class="download-actions"><div class="download-option"><a class="button" href="https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/DeepTone-2026.12.29-preview-win-x64.zip"><span data-icon="down"></span>下载 Windows 便携版</a></div></div></section></div>
++<div class="hy-note"><p>适用于 Windows 10 / 11 64 位，建议使用 .NET Framework 4.8。</p><p>完整解压后运行 DeepTone.exe。请保留原片，先试修一张再批量处理。</p></div>
++<p class="download-support"><a href="guide.html">使用指南</a> · <a href="https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/SHA256SUMS.txt">SHA-256 校验文件</a></p></div></section></div></div></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
++<dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
++</body></html>
+--- /dev/null
++++ b/deeptone/guide.html
+@@ -0,0 +1,17 @@
++<!doctype html><html lang="zh-CN" data-type="software"><head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>使用指南 · 叮咚修图</title>
++<meta name="page-type" content="software"><meta name="site-kind" content="software">
++<link rel="icon" href="../assets/piano.svg"><link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="../pages.css">
++<script defer src="../catalog.js"></script><script defer src="../shell.js"></script><script defer src="../pages.js"></script>
++</head><body data-product="deeptone" class="page-guide"><a href="#main" class="skip">跳到正文</a>
++<header><div class="wrap bar">
++<a class="brand" href="../index.html"><img src="../assets/piano.svg" width="39" alt="">Piano</a>
++<nav id="global" aria-label="网站导航"><a href="../index.html">软件中心</a><button id="versions">版本下载</button><button id="guides">使用指南</button><button id="faq">常见问题</button></nav>
++<div class="tools"><button id="theme" aria-label="切换深浅色"></button><a href="https://piano.com.cn/" target="_blank" rel="noopener">Piano 官网 <span data-icon="external"></span></a><button id="toggle" aria-label="网站菜单" aria-expanded="false" aria-controls="global" data-icon="list"></button></div>
++</div></header><div class="sub"><div class="product-nav wrap"><button id="switch" aria-label="切换软件，当前为叮咚修图"><img class="logo" src="../assets/deeptone.png" alt="">叮咚修图<span data-icon="right"></span></button>
++        <nav aria-label="叮咚修图 产品导航"><a href="index.html">产品介绍</a><a href="download.html">下载</a><a href="guide.html" aria-current="page">使用指南</a><a href="copyright.html">版权与许可</a></nav></div></div><main id="main" class="wrap"><div class="document"><aside><label class="find"><span data-icon="search"></span><input aria-label="搜索本文" type="search" placeholder="搜索本文"></label><b>本页目录</b><div class="topics"><a href="#section-1">解压与启动</a><a href="#section-2">试修第一张人像</a><a href="#section-3">参考图追色与批量导出</a><a href="#section-4">支持的照片格式</a></div><p id="noTopic" hidden>未找到相关章节</p></aside>
++    <div class="paper"><div class="doc-title"><h1>叮咚修图 使用指南</h1></div>
++    <section id="section-1" class="reading"><h2>解压与启动</h2><p>在 Windows 10 或 11 x64 系统上下载 ZIP，核对 SHA-256 后完整解压。双击 DeepTone.exe，不要单独移动程序、DLL 或 DeepToneHost 文件夹。首次打开照片需要初始化本地模型。</p></section><section id="section-2" class="reading"><h2>试修第一张人像</h2><p>拖入照片，选择轻度、标准或加强，点击「一键精修」。建议从标准开始，放大到 100% 检查肤质、发丝和眼镜边缘。多人合照可逐脸检查。</p></section><section id="section-3" class="reading"><h2>参考图追色与批量导出</h2><p>点击「一键追色」并选择参考图。先预览肤色和背景，再把相近光线的照片分为一组。选中同组照片，按需同步参数，点击「批量导出」并选择独立目录。</p></section><section id="section-4" class="reading"><h2>支持的照片格式</h2><p>支持 JPG、PNG、TIFF 等静态图片，以及部分索尼 ARW、佳能 CR2 和 CR3。不同机型和压缩方式可能影响解码。预览版尚未覆盖所有机型，建议保留原片。</p></section><div class="doc-end"><a href="download.html" class="primary"><span data-icon="down"></span>下载 叮咚修图</a><a href="#main">回到顶部 ↑</a></div></div></div></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
++<dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
++</body></html>
+--- /dev/null
++++ b/deeptone/index.html
+@@ -0,0 +1,22 @@
++<!doctype html><html lang="zh-CN" data-type="software"><head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>人像精修与参考图追色 · 叮咚修图</title>
++<meta name="page-type" content="software"><meta name="site-kind" content="software">
++<link rel="icon" href="../assets/piano.svg"><link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="../pages.css">
++<script defer src="../catalog.js"></script><script defer src="../shell.js"></script><script defer src="../pages.js"></script>
++</head><body data-product="deeptone" class="page-index"><a href="#main" class="skip">跳到正文</a>
++<header><div class="wrap bar">
++<a class="brand" href="../index.html"><img src="../assets/piano.svg" width="39" alt="">Piano</a>
++<nav id="global" aria-label="网站导航"><a href="../index.html">软件中心</a><button id="versions">版本下载</button><button id="guides">使用指南</button><button id="faq">常见问题</button></nav>
++<div class="tools"><button id="theme" aria-label="切换深浅色"></button><a href="https://piano.com.cn/" target="_blank" rel="noopener">Piano 官网 <span data-icon="external"></span></a><button id="toggle" aria-label="网站菜单" aria-expanded="false" aria-controls="global" data-icon="list"></button></div>
++</div></header><div class="sub"><div class="product-nav wrap"><button id="switch" aria-label="切换软件，当前为叮咚修图"><img class="logo" src="../assets/deeptone.png" alt="">叮咚修图<span data-icon="right"></span></button>
++        <nav aria-label="叮咚修图 产品导航"><a href="index.html" aria-current="page">产品介绍</a><a href="download.html">下载</a><a href="guide.html">使用指南</a><a href="copyright.html">版权与许可</a></nav></div></div><main id="main" class="wrap"><section class="showcase" aria-labelledby="product-title">
++              <div class="hero-copy"><div class="identity"><img class="logo" src="../assets/deeptone.png" alt="">叮咚修图</div><h1 id="product-title">从一张人像，<br>到一组照片。</h1>
++              <p class="hero-description">先用一张照片确定肤色和精修强度，再把喜欢的色调带到整组照片。照片在电脑上处理，无需登录。</p>
++              <div class="hero-actions"><a class="button" href="download.html"><span data-icon="down"></span>下载 叮咚修图</a><a href="guide.html">使用指南<span data-icon="right"></span></a></div>
++              <p class="hero-platforms">Windows 10 / 11 x64 · 便携预览版</p></div>
++              <figure class="hero-art"><img src="home.png" width="1344" height="841" alt="叮咚修图工作台，右侧可选一键精修、追色和三档强度"></figure></section>
++
++<section class="product-features"><h2>主要功能</h2><dl class="features"><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v14H3zM12 8v10M7 13h10"/></svg>人像精修</dt><dd>选择轻度、标准或加强，再按人脸微调肤质和轮廓。</dd></div><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h10m4 0h2M9 4v6m7 4v6"/></svg>参考图追色</dt><dd>用喜欢的照片作为参考，匹配画面色调，预览后再调整。</dd></div><div><dt class="feature-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-8Z"/></svg>批量导出</dt><dd>导入 JPG 和支持的相机 RAW，按组处理，另存为 JPEG、PNG 或 TIFF。</dd></div></dl></section><section class="learn"><h2>快速上手</h2><div><details name="quick" open><summary>解压与启动</summary><div class="reading"><p>在 Windows 10 或 11 x64 系统上下载 ZIP，核对 SHA-256 后完整解压。双击 DeepTone.exe，不要单独移动程序、DLL 或 DeepToneHost 文件夹。首次打开照片需要初始化本地模型。</p><a class="read-full" href="guide.html#section-1">查看完整指南 <span data-icon="right"></span></a></div></details><details name="quick" ><summary>试修第一张人像</summary><div class="reading"><p>拖入照片，选择轻度、标准或加强，点击「一键精修」。建议从标准开始，放大到 100% 检查肤质、发丝和眼镜边缘。多人合照可逐脸检查。</p><a class="read-full" href="guide.html#section-2">查看完整指南 <span data-icon="right"></span></a></div></details><details name="quick" ><summary>参考图追色与批量导出</summary><div class="reading"><p>点击「一键追色」并选择参考图。先预览肤色和背景，再把相近光线的照片分为一组。选中同组照片，按需同步参数，点击「批量导出」并选择独立目录。</p><a class="read-full" href="guide.html#section-3">查看完整指南 <span data-icon="right"></span></a></div></details></div></section></main><footer><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/piano.svg" alt="" width="30">Piano</a><span>© Piano.com.cn</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2026030265号-1</a></div></footer>
++<dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="content"></div></dialog>
++</body></html>
+--- a/backend/targets.json
++++ b/backend/targets.json
+@@ -10 +10,2 @@
+-  "duodock-win-1_3_1-zip": ["duodock","Windows","1.3.1","ZIP","duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip"]
++  "duodock-win-1_3_1-zip": ["duodock","Windows","1.3.1","ZIP","duodock-windows-v1.3.1/DuoDock-1.3.1-win-x64.zip"],
++  "deeptone-win-2026_12_29-preview-zip": ["deeptone","Windows","2026.12.29-preview","ZIP","deeptone-windows-v2026.12.29-preview/DeepTone-2026.12.29-preview-win-x64.zip"]
