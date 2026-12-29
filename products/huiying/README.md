@@ -2,9 +2,9 @@
 
 [软件介绍](https://software.piano.com.cn/huiying/) · [官方下载](https://software.piano.com.cn/huiying/download.html) · [使用指南](https://software.piano.com.cn/huiying/guide.html) · [版权说明](https://software.piano.com.cn/huiying/copyright.html)
 
-[1.0.12 白边版](https://github.com/ufolong-bot/software-releases/releases/tag/huiying-windows-v1.0.12)于 2026-12-29 发布。完整解压未签名的 Windows x64 便携包，运行会影.exe。一键关联需要 Windows 11 22H2 或更高版本。
+[1.0.18 快捷编辑版](https://github.com/ufolong-bot/software-releases/releases/tag/huiying-windows-v1.0.18)于 2026-12-29 发布。完整解压未签名的 Windows x64 便携包，运行会影.exe。打开图片后，点击标题栏的铅笔可标注图片，窄窗口可从「编辑与输出」进入。一键关联需要 Windows 11 22H2 或更高版本。
 
-[对应 Windows 源码及构建说明](https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.12/Huiying-1.0.12-source.zip)基于 PicView，按 GNU GPLv3 提供。发行页自动生成的源码归档只包含发布仓库。1.0.10 和 1.0.11 便携包已撤下，保留对应源码和历史计数。
+[对应 Windows 源码及构建说明](https://github.com/ufolong-bot/software-releases/releases/download/huiying-windows-v1.0.18/Huiying-1.0.18-source.zip)基于 PicView，按 GNU GPLv3 提供。发行页自动生成的源码归档只包含发布仓库。1.0.10、1.0.11 和 1.0.12 便携包已撤下，保留对应源码和历史计数。
 
 ## 下载管理
 

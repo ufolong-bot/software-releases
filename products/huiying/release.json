@@ -1,18 +1,18 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.18",
   "date": "2026-12-29",
   "platform": "windows",
   "arch": "x64",
   "assets": {
     "portable": {
-      "name": "Huiying-1.0.12-win-x64.zip",
-      "bytes": 42058794,
-      "sha256": "e7f12983fd04d03c3f38ebc99071daf3459933984e198f167ce4ba9efb5bed5f"
+      "name": "Huiying-1.0.18-win-x64.zip",
+      "bytes": 42069207,
+      "sha256": "c50e41f43e862cec5ddcc0ad21b7e17abe2ee2ed4e8ffc93ee120ef65015a1c5"
     },
     "source": {
-      "name": "Huiying-1.0.12-source.zip",
-      "bytes": 15792052,
-      "sha256": "c494f92c1f0dbf1f47762d2605edc04656beb658e59e43e168533203fb99750e"
+      "name": "Huiying-1.0.18-source.zip",
+      "bytes": 15793781,
+      "sha256": "acf019f769d93c4dc2253d0bf69223809402184fdfa5751927dd4790ff990cf3"
     }
   }
 }
