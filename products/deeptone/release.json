@@ -7,16 +7,16 @@
   "tag": "deeptone-windows-v2026.12.29-preview",
   "assets": {
     "portable": {
-      "name": "DeepTone-2026.12.29-preview-win-x64.zip",
-      "bytes": 183520422,
-      "sha256": "309146e254562f73842e08e0f4a0163fb2e8870e9af37df1283c718403979377",
-      "url": "https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/DeepTone-2026.12.29-preview-win-x64.zip"
+      "name": "DeepTone-2026.12.29-preview-V02B-win-x64.zip",
+      "bytes": 183597093,
+      "sha256": "fac7eb8b2737d10e55ca505e5fabbb133165c93eb84faf0f6309577367a10628",
+      "url": "https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/DeepTone-2026.12.29-preview-V02B-win-x64.zip"
     },
     "checksums": {
-      "name": "SHA256SUMS.txt",
-      "bytes": 107,
-      "sha256": "0d5ae7425a9e147e8360aee201567ae441b994c6766caf11f8ffe7fbc194c5a1",
-      "url": "https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/SHA256SUMS.txt"
+      "name": "SHA256SUMS-V02B.txt",
+      "bytes": 111,
+      "sha256": "76cc3f8cec718bea01b26d68bf38204fc1bcfe55fb71846c598dcdaca7c68715",
+      "url": "https://github.com/ufolong-bot/software-releases/releases/download/deeptone-windows-v2026.12.29-preview/SHA256SUMS-V02B.txt"
     }
   }
 }
