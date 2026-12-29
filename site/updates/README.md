@@ -37,3 +37,5 @@ iOS 指向 Apple 已发布商店版；Android 指向独立预发布测试 APK。
 1. 使用 030 的副本，统一待修改文件换行为 LF。在静态目录执行 `git apply --check --unidiff-zero <补丁路径>`，通过后执行 `git apply --unidiff-zero <补丁路径>`。仅修改 catalog.js 与 deeptone 下的 index、download、guide、copyright 四页。不要用旧生成器覆盖生产站。已有更新时先逐项比对，避免覆盖并行发布。
 2. 从本仓库运行 `node site/updates/deeptone-macos.test.cjs`。设置 PUBLIC_DIR 为完整静态目录的绝对路径。可用 PLAYWRIGHT_PATH 指定已安装的 Playwright，CHROME_PATH 指定 Chrome，OUTPUT_DIR 指定已有的截图目录。
 3. [页面回归](deeptone-macos.test.cjs)检查五个产品页面、平台排序、快捷下载、Mac 指南和两端校验入口。线上只读复查时移除 PUBLIC_DIR 并设置 CHECK_LIVE=1。测试拦截统计请求，安装包仍需单独核对摘要。
+
+本次 Mac DMG 与校验文件经授权改为官网直下，对应目录为 `deeptone/downloads/2026.12.29-preview-V02B/`。公开清单中的 tag 用作版本标识。重建或切换整站时，按清单核对并保留这两份文件，勿只应用文字补丁。安装包与校验文件不进入 Git。Windows 继续使用原 GitHub 下载地址。

@@ -7,6 +7,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const mac = require('../../products/deeptone/release-macos.json');
 const win = require('../../products/deeptone/release.json');
 const origin = 'https://software.piano.com.cn';
+assert.equal(mac.hosting, new URL(origin).host);
+const directory = new URL('./', mac.assets.app.url);
+assert.equal(directory.origin, origin);
+assert(directory.pathname.startsWith('/deeptone/downloads/'));
+for (const asset of Object.values(mac.assets)) {
+  assert.equal(asset.url, new URL(asset.name, directory).href);
+}
 const local = process.env.PUBLIC_DIR;
 assert(local || process.env.CHECK_LIVE === '1', 'Set PUBLIC_DIR or CHECK_LIVE=1');
 const products = ['deeptone', 'epaper-assistant', 'duodock', 'huiying', 'synco'];

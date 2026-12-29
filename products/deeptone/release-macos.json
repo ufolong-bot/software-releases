@@ -1,5 +1,6 @@
 {
   "version": "2026.12.29-preview",
+  "hosting": "software.piano.com.cn",
   "date": "2026-12-29",
   "platform": "macos",
   "arch": "arm64",
@@ -12,13 +13,13 @@
       "name": "DeepTone-2026.12.29-preview-V02B-macOS-arm64.dmg",
       "bytes": 110206692,
       "sha256": "dec013c68842f4826341941b12d135fc346874dd5b0c2dbb0e44e0ced30d079e",
-      "url": "https://github.com/ufolong-bot/software-releases/releases/download/deeptone-macos-v2026.12.29-preview/DeepTone-2026.12.29-preview-V02B-macOS-arm64.dmg"
+      "url": "https://software.piano.com.cn/deeptone/downloads/2026.12.29-preview-V02B/DeepTone-2026.12.29-preview-V02B-macOS-arm64.dmg"
     },
     "checksums": {
       "name": "SHA256SUMS.txt",
       "bytes": 115,
       "sha256": "9e65cb527354ca5c8a1ad09ece601234cef1941c25b87d56f2470ba7cd35b740",
-      "url": "https://github.com/ufolong-bot/software-releases/releases/download/deeptone-macos-v2026.12.29-preview/SHA256SUMS.txt"
+      "url": "https://software.piano.com.cn/deeptone/downloads/2026.12.29-preview-V02B/SHA256SUMS.txt"
     }
   }
 }

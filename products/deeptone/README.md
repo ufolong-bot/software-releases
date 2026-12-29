@@ -4,7 +4,7 @@
 
 Apple Silicon 预览版 · 2026.12.29 · V02B 冰透图标
 
-[官方下载页](https://software.piano.com.cn/deeptone/download.html#mac) · [使用指南](https://software.piano.com.cn/deeptone/guide.html#mac) · [下载 DMG](https://github.com/ufolong-bot/software-releases/releases/download/deeptone-macos-v2026.12.29-preview/DeepTone-2026.12.29-preview-V02B-macOS-arm64.dmg) · [SHA-256](https://github.com/ufolong-bot/software-releases/releases/download/deeptone-macos-v2026.12.29-preview/SHA256SUMS.txt)
+[官方下载页](https://software.piano.com.cn/deeptone/download.html#mac) · [使用指南](https://software.piano.com.cn/deeptone/guide.html#mac) · [下载 DMG](https://software.piano.com.cn/deeptone/downloads/2026.12.29-preview-V02B/DeepTone-2026.12.29-preview-V02B-macOS-arm64.dmg) · [SHA-256](https://software.piano.com.cn/deeptone/downloads/2026.12.29-preview-V02B/SHA256SUMS.txt)
 
 适用于搭载 Apple Silicon（M 系列芯片）的 Mac，需 macOS 14.5 或更高版本。DMG 约 110.2 MB。本预览版采用临时签名，未通过 Apple 公证，系统可能阻止打开。请先核对来源与 SHA-256。
 
