@@ -29,3 +29,11 @@ iOS 指向 Apple 已发布商店版；Android 指向独立预发布测试 APK。
 ## 叮咚修图 Windows 便携预览版
 
 [站点增量](deeptone-preview.patch)基于 027 的静态文件及当时的 backend/targets.json，文本统一为 LF 并保留末尾换行。先执行 git apply --check --unidiff-zero，确认后用 git apply --unidiff-zero 应用。另从官网保存 [图标](https://software.piano.com.cn/assets/deeptone.png) 和 [界面图](https://software.piano.com.cn/deeptone/home.png) 到同名路径。backend/targets.json 仅供计数服务使用，不放入静态站。保留多开助手 Mac 入口和会影 1.0.18。
+
+## 叮咚修图 Mac 独立预览版
+
+[Mac 下载补丁](deeptone-macos.patch)以官网 030 完整静态目录为基线。下载清单见 [Mac 版](../../products/deeptone/release-macos.json)。请保留 [Windows 版](../../products/deeptone/release.json) 的下载链接和统计键。Mac 使用单独的 DMG 和校验文件，本次不增加统计目标。
+
+1. 使用 030 的副本，统一待修改文件换行为 LF。在静态目录执行 `git apply --check --unidiff-zero <补丁路径>`，通过后执行 `git apply --unidiff-zero <补丁路径>`。仅修改 catalog.js 与 deeptone 下的 index、download、guide、copyright 四页。不要用旧生成器覆盖生产站。已有更新时先逐项比对，避免覆盖并行发布。
+2. 从本仓库运行 `node site/updates/deeptone-macos.test.cjs`。设置 PUBLIC_DIR 为完整静态目录的绝对路径。可用 PLAYWRIGHT_PATH 指定已安装的 Playwright，CHROME_PATH 指定 Chrome，OUTPUT_DIR 指定已有的截图目录。
+3. [页面回归](deeptone-macos.test.cjs)检查五个产品页面、平台排序、快捷下载、Mac 指南和两端校验入口。线上只读复查时移除 PUBLIC_DIR 并设置 CHECK_LIVE=1。测试拦截统计请求，安装包仍需单独核对摘要。
